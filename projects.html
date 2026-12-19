@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects &amp; Security Tooling — Raqin Al-Asraar</title>
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C6FF33' stroke-width='2'><path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/></svg>">
+    <link rel="alternate" type="application/rss+xml" title="Raqin Al-Asraar Blog RSS" href="feed.xml">
+    <meta name="description" content="Security tooling, offensive scripts, and engineering projects by Ali Abbas Haidar (Raqin Al-Asraar).">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#151315">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: 'rgb(var(--c-obsidian) / <alpha-value>)',
+                        charcoal: 'rgb(var(--c-charcoal) / <alpha-value>)',
+                        bluegray: 'rgb(var(--c-muted) / <alpha-value>)',
+                        lightgray: 'rgb(var(--c-text) / <alpha-value>)',
+                        outerspace: 'rgb(var(--c-outer) / <alpha-value>)',
+                        lime: 'rgb(var(--c-accent) / <alpha-value>)',
+                        violet: 'rgb(var(--c-secondary) / <alpha-value>)',
+                    },
+                    fontFamily: {
+                        sans: ['"IBM Plex Sans"', 'sans-serif'],
+                        display: ['"Chakra Petch"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root, [data-theme="cyber"] {
+            --c-obsidian: 21 19 21; --c-charcoal: 54 55 61; --c-muted: 126 136 148;
+            --c-text: 178 184 194; --c-outer: 85 93 103; --c-accent: 198 255 51; --c-secondary: 125 57 235;
+        }
+        [data-theme="blood"] {
+            --c-obsidian: 0 0 0; --c-charcoal: 42 10 16; --c-muted: 168 152 156;
+            --c-text: 240 236 238; --c-outer: 110 24 38; --c-accent: 255 51 75; --c-secondary: 225 29 72;
+        }
+        body { background-color: rgb(var(--c-obsidian)); color: rgb(var(--c-text)); overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Chakra Petch', sans-serif; }
+        .bg-grid {
+            background-size: 30px 30px;
+            background-image: linear-gradient(to right, rgb(var(--c-muted) / 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgb(var(--c-muted) / 0.05) 1px, transparent 1px);
+        }
+        .glass-card { background: rgba(26, 25, 30, 0.88); border: 1px solid rgb(var(--c-muted) / 0.16); }
+        [data-theme="blood"] .glass-card { background: rgba(4, 1, 2, 0.94); border-color: rgba(255, 51, 75, 0.25); }
+        [data-theme="blood"] .bg-lime.text-obsidian { color: #ffffff !important; }
+
+        /* New Tactical Dossier Card */
+        .dossier-card {
+            position: relative;
+            background: rgb(var(--c-obsidian) / 0.96);
+            border: 1px solid rgb(var(--c-charcoal) / 0.95);
+            border-top: 2px solid rgb(var(--c-secondary) / 0.7);
+            border-radius: 6px;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+        .dossier-card::before, .dossier-card::after {
+            content: ''; position: absolute; width: 10px; height: 10px;
+            border-color: rgb(var(--c-accent) / 0); transition: border-color 0.22s ease; pointer-events: none;
+        }
+        .dossier-card::before { bottom: -1px; left: -1px; border-bottom: 2px solid; border-left: 2px solid; }
+        .dossier-card::after { bottom: -1px; right: -1px; border-bottom: 2px solid; border-right: 2px solid; }
+        .dossier-card:hover {
+            transform: translateY(-3px);
+            border-color: rgb(var(--c-accent) / 0.45);
+            border-top-color: rgb(var(--c-accent));
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+        }
+        .dossier-card:hover::before, .dossier-card:hover::after {
+            border-color: rgb(var(--c-accent) / 0.85);
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-lightgray font-sans antialiased min-h-[100dvh] flex flex-col">
+    <div class="fixed inset-0 bg-grid z-[-1] pointer-events-none"></div>
+
+    <nav class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-charcoal/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center gap-2 shrink-0 whitespace-nowrap">
+                <svg class="w-5 h-5 text-lime shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9.5 10l2.5 2-2.5 2M13 14h2"/></svg>
+                <span class="text-white font-display font-bold text-base sm:text-lg tracking-tight">Raqin<span class="text-violet">.</span>Al-Asraar</span>
+            </a>
+            <div class="flex items-center gap-4 sm:gap-5 text-xs sm:text-sm font-mono shrink-0">
+                <a href="index.html" class="text-bluegray hover:text-white transition-colors">Home</a>
+                <a href="blog.html" class="text-bluegray hover:text-white transition-colors">Blog</a>
+                <a href="projects.html" class="text-lime font-semibold">Projects</a>
+                <a href="index.html#archives" class="hidden sm:inline text-bluegray hover:text-white transition-colors">Archives</a>
+                <a href="index.html#contact" class="hidden sm:inline text-bluegray hover:text-white transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <header class="pb-8 mb-8 border-b border-charcoal/80 border-l-4 border-l-violet pl-5 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+                <span class="text-xs font-mono text-violet uppercase tracking-widest block mb-1">Engineering &amp; Tooling</span>
+                <h1 id="proj-title" class="text-4xl sm:text-5xl font-bold text-white tracking-tight">Projects &amp; Security Tooling</h1>
+                <p id="proj-subtitle" class="text-lightgray text-base sm:text-lg mt-2 max-w-2xl"></p>
+            </div>
+            <div class="grid grid-cols-2 gap-5 font-mono text-center glass-card px-5 py-3 rounded-xl shrink-0">
+                <div><div id="stat-total" class="text-xl font-bold text-white">0</div><div class="text-[10px] text-bluegray uppercase">Projects</div></div>
+                <div><div id="stat-tech" class="text-xl font-bold text-lime">0</div><div class="text-[10px] text-bluegray uppercase">Tech Stack</div></div>
+            </div>
+        </header>
+
+        <div class="flex flex-col sm:flex-row gap-3 mb-6">
+            <div class="relative flex-1">
+                <i data-lucide="search" class="w-4 h-4 text-bluegray absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input id="proj-search" type="search" placeholder="Search projects..." class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-obsidian border border-outerspace/70 text-sm text-white focus:outline-none focus:border-lime" />
+            </div>
+            <div id="proj-type-pills" class="flex flex-wrap gap-2 items-center"></div>
+        </div>
+
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </main>
+
+    <footer class="border-t border-charcoal/80 py-8 text-center text-xs font-mono text-bluegray">
+        Ali Abbas Haidar · Raqin Al-Asraar
+    </footer>
+
+    <script type="module">
+        import { escapeHtml, fetchCommentConfig, syncThemeFromMainConfig } from './js/site-common.js';
+        import { runSeoEngine } from './js/seo-engine.js';
+        import { initPreloader } from './js/preloader.js?v=2';
+        initPreloader();
+
+        let allProjects = [];
+        let activeType = 'All';
+        let query = '';
+
+        function renderProjects() {
+            const q = query.trim().toLowerCase();
+            const list = allProjects.filter(p =>
+                (activeType === 'All' || (p.type || 'Tool') === activeType) &&
+                (!q || `${p.title} ${p.description || ''} ${(p.tech || []).join(' ')}`.toLowerCase().includes(q))
+            );
+            const grid = document.getElementById('projects-grid');
+            if (!list.length) {
+                grid.innerHTML = `<div class="md:col-span-2 glass-card p-10 rounded-xl text-center text-bluegray font-mono text-sm">No matching projects.</div>`;
+                return;
+            }
+            grid.innerHTML = list.map((p, idx) => `
+                <article class="dossier-card overflow-hidden flex flex-col justify-between group">
+                    <div class="px-5 py-2.5 border-b border-charcoal/80 bg-charcoal/20 flex items-center justify-between text-[11px] font-mono">
+                        <span class="text-lime font-bold">TOOL // ${String(idx + 1).padStart(2, '0')}</span>
+                        <span class="px-2 py-0.5 rounded bg-lime/10 text-lime border border-lime/30">${escapeHtml(p.status || 'Active')}</span>
+                    </div>
+                    ${p.thumbnail ? `<div class="overflow-hidden border-b border-charcoal bg-obsidian aspect-video"><img src="${escapeHtml(p.thumbnail)}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" loading="lazy" /></div>` : ''}
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <div>
+                            <span class="inline-block text-[11px] font-mono px-2.5 py-0.5 rounded bg-violet/15 text-violet border border-violet/30 mb-3">${escapeHtml(p.type || 'Tooling')}</span>
+                            <h2 class="text-2xl font-bold text-white group-hover:text-lime transition-colors mb-2">${escapeHtml(p.title)}</h2>
+                            <p class="text-sm text-lightgray leading-relaxed mb-4">${escapeHtml(p.description || 'Details coming soon.')}</p>
+                            ${p.highlights?.length ? `<ul class="space-y-1.5 mb-5 text-xs font-mono text-lightgray">${p.highlights.map(h => `<li class="flex items-start gap-2"><span class="text-lime">›</span><span>${escapeHtml(h)}</span></li>`).join('')}</ul>` : ''}
+                            <div class="flex flex-wrap gap-1.5 mb-6">${(p.tech || []).map(t => `<span class="text-[11px] font-mono px-2.5 py-1 rounded bg-charcoal/40 border border-charcoal text-lightgray">${escapeHtml(t)}</span>`).join('')}</div>
+                        </div>
+                        <div class="pt-4 border-t border-charcoal/80 flex flex-wrap items-center gap-4 text-xs font-mono">
+                            ${p.markdownFile ? `<a href="post.html?file=${encodeURIComponent(p.markdownFile)}&type=project" class="text-lime font-semibold hover:underline inline-flex items-center gap-1.5"><i data-lucide="book-open" class="w-4 h-4"></i> Read Details</a>` : ''}
+                            ${p.github ? `<a href="${escapeHtml(p.github)}" target="_blank" rel="noopener noreferrer" class="text-white hover:text-lime inline-flex items-center gap-1.5"><i data-lucide="github" class="w-4 h-4"></i> Source</a>` : '<span class="text-bluegray">Source private / pending release</span>'}
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        async function init() {
+            await syncThemeFromMainConfig();
+            const cfg = await fetchCommentConfig('config/projects-config.txt');
+            document.getElementById('proj-title').textContent = cfg.pageTitle || 'Projects & Security Tooling';
+            document.getElementById('proj-subtitle').textContent = cfg.pageSubtitle || '';
+            allProjects = cfg.projects || [];
+
+            const techs = new Set(allProjects.flatMap(p => p.tech || []));
+            document.getElementById('stat-total').textContent = String(allProjects.length);
+            document.getElementById('stat-tech').textContent = String(techs.size);
+
+            const types = ['All', ...new Set(allProjects.map(p => p.type || 'Tool'))];
+            const pills = document.getElementById('proj-type-pills');
+            const renderPills = () => {
+                pills.innerHTML = types.map(t => `<button type="button" data-type="${escapeHtml(t)}" class="px-3.5 py-1.5 rounded-full font-mono text-xs border transition-colors ${t === activeType ? 'bg-lime text-obsidian border-lime font-bold' : 'border-outerspace/70 text-lightgray hover:border-lime'}">${escapeHtml(t)}</button>`).join('');
+                pills.querySelectorAll('[data-type]').forEach(b => b.addEventListener('click', () => { activeType = b.dataset.type; renderPills(); renderProjects(); }));
+            };
+            renderPills();
+            document.getElementById('proj-search').addEventListener('input', e => { query = e.target.value; renderProjects(); });
+            renderProjects();
+            runSeoEngine('projects', { title: document.title, description: cfg.pageSubtitle });
+            lucide.createIcons();
+        }
+        init();
+    </script>
+</body>
+</html>

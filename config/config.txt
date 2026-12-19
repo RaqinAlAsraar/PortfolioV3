@@ -1,0 +1,341 @@
+// ============================================================================
+// Portfolio & Blog Configuration (config.txt)
+// You can freely add // single-line comments or /* multi-line comments */ anywhere!
+// ============================================================================
+{
+    // Theme: "cyber" (obsidian/lime/violet) or "blood" (pure black + glowing blood red)
+    "theme": "cyber",
+
+    // Enable or disable any component or feature (true = show, false = hide)
+    "features": {
+        "preloader": true,
+        "threatGlobe": true,
+        "splitNameSparks": true,
+        "heroStats": true,
+        "resumeButton": true,
+        "about": true,
+        "experience": true,
+        "certifications": true,
+        "archives": true,
+        "ctfArchive": true,
+        "hallOfFame": false,
+        "cveArchive": true,
+        "skills": true,
+        "writeups": true,
+        "projects": true,
+        "contact": true,
+        "customEmails": true,
+        "quote": true
+    },
+
+    // Preloader mode: "always" (every page load) or "first-visit" (once per session)
+    "preloaderMode": "first-visit",
+
+    "quote": {
+        "text": "Silence in the system does not mean safety; look deeper into the logic.",
+        "author": "Raqin Al-Asraar"
+    },
+
+    "heroTypingWords": [
+        "Cybersecurity Researcher", 
+        "Bug Hunter", 
+        "Web Pentester"
+    ],
+    "vulnsDiscovered": 2,
+    "resume": {
+        "label": "Download Resume",
+        "url": "files/python-for-cybersecurity.pdf"
+    },
+    "customEmails": [
+        {
+            "label": "Primary / Security",
+            "address": "aliabbashaidar313@gmail.com"
+        }
+    ],
+    "about": {
+        "paragraphs": [
+            "I am <span class=\"text-lime font-bold drop-shadow-[0_0_8px_rgba(198,255,51,0.8)]\">Ali Abbas Haidar</span>, also known as <span class=\"text-violet font-bold drop-shadow-[0_0_8px_rgba(125,57,235,0.8)]\">Raqin Al-Asraar</span>. I am dedicated to protecting privacy and ensuring human security. My true passion lies in the art of ethical hacking.",
+            "My approach to security is highly methodical and strategic. I dig deep into the architecture, understanding how data flows, identifying flaws and vulnerabilities. I code to understand systems, and I break them to secure them. I wish to become a better version of myself every day.",
+            "Beyond the terminal, I try to practice soft skills like patience, critical thinking, discipline, and strategy making to serve my passion with full dedication."
+        ],
+        "terminalCmds": [
+            { "cmd": "whoami", "output": "Raqin Al-Asraar [›_ ]" },
+            { "cmd": "cat /etc/skills", "output": "Security Research, Bug Hunting, Coding" },
+            { "cmd": "netstat -an | grep ESTABLISHED", "output": "Active Connection: Constantly growing knowledge and skills" },
+            { "cmd": "./execute_payload.sh", "output": "[*] Deploying payloads... \n[+] Access Granted. Ready to hunt." }
+        ]
+    },
+    "experience": [
+        {
+            "title": "Security Researcher & Bug Hunter",
+            "organization": "Independent",
+            "date": "2025 - Present",
+            "description": "Actively researching web application vulnerabilities. Focusing on identifying and reporting high-impact bugs in public programs."
+        },
+        {
+            "title": "HackwithIndiaa",
+            "organization": "Hackathon",
+            "date": "2026",
+            "description": "Competed against many security enthusiasts. Secured Rank 43 and won APIsec ACP voucher, demonstrated practical exploitation skills and rapid problem-solving under time constraints.",
+            "documentLink": "files/student.png",
+            "documentName": "View Certificate"
+        }
+    ],
+    "certifications": [
+        {
+            "name": "Python For Cybersecurity",
+            "issuer": "Infosec",
+            "date": "2026",
+            "status": "Certified",
+            "statusColor": "lime", 
+            "icon": "https://cdn.simpleicons.org/python",
+            "documentLink": "files/python-for-cybersecurity.pdf"
+        },
+        {
+            "name": "C Programming with Linux",
+            "issuer": "Institut Mines-Télécom and Dartmouth College",
+            "date": "2026",
+            "status": "Going On",
+            "statusColor": "violet", 
+            "icon": "https://cdn.simpleicons.org/c++",
+            "documentLink": "#certifications"
+        },
+        {
+            "name": "Kali Linux",
+            "issuer": "Udemy",
+            "date": "2026",
+            "status": "Certified",
+            "statusColor": "lime", 
+            "icon": "https://www.kali.org/images/favicon-dark.png",
+            "documentLink": "files/UC-84f5c73c-3073-416c-b43d-1d3c24601ecc.pdf"
+        },
+        {
+            "name": "SQL Programming",
+            "issuer": "LinkedIn",
+            "date": "2026",
+            "status": "Certified",
+            "statusColor": "lime", 
+            "icon": "https://cdn.simpleicons.org/mysql",
+            "documentLink": "files/sql.pdf"
+        },
+         {
+            "name": "Bash",
+            "issuer": "Udemy",
+            "date": "2026",
+            "status": "Certified",
+            "statusColor": "lime", 
+            "icon": "https://cdn.simpleicons.org/gnubash",
+            "documentLink": "files/bash.jpg"
+        },
+        {
+            "name": "APIsec Certified Practitioner",
+            "issuer": "APIsec",
+            "date": "2026",
+            "status": "Soon",
+            "statusColor": "outerspace",
+            "icon": "https://images.credly.com/size/200x200/images/722366ec-1535-4d51-ac31-f5294833e3d4/blob.png",
+            "documentLink": "#certifications"
+        },
+        {
+            "name": "BSCP",
+            "issuer": "PortSwigger",
+            "date": "2026",
+            "status": "Soon",
+            "statusColor": "outerspace",
+            "icon": "https://www.kali.org/tools/burpsuite/images/burpsuite-logo.svg",
+            "documentLink": "#certifications"
+        }
+    ],
+    "projects": [
+        {
+            "title": "Coming Soon...",
+            "type": "Security Tooling",
+            "description": "",
+            "tech": ["Python", "Bash", "API Integration"],
+            "github": "",
+            "markdownFile": "projects/test.md"
+        }
+    ],
+    "skills": [
+        {
+            "category": "Core Domains",
+            "items": [
+                { "name": "Web Pentesting", "icon": "svg:globe" },
+                { "name": "API Security", "icon": "svg:key-round" },
+                { "name": "Bug Bounty", "icon": "svg:bug" },
+                { "name": "OSINT", "icon": "svg:radar" },
+                { "name": "Security Automation", "icon": "svg:workflow" }
+            ]
+        },
+        {
+            "category": "Offensive Security",
+            "items": [
+                { "name": "Kali Linux & Its Tools", "icon": "https://www.kali.org/images/favicon-dark.png" },
+                { "name": "OWASP", "icon": "https://cdn.simpleicons.org/owasp" },
+                { "name": "MITRE ATT&CK", "icon": "https://attack.mitre.org/theme/images/ATT&CK_red.png" },
+                { "name": "Burp Suite", "icon": "https://www.kali.org/tools/burpsuite/images/burpsuite-logo.svg" },
+                { "name": "Postman", "icon": "https://cdn.simpleicons.org/postman" },
+                { "name": "Metasploit", "icon": "https://www.kali.org/tools/metasploit-framework/images/metasploit-framework-logo.svg" },
+                { "name": "Nmap", "icon": "https://www.kali.org/tools/nmap/images/nmap-logo.svg" },
+                { "name": "Wireshark", "icon": "https://www.kali.org/tools/wireshark/images/wireshark-logo.svg" },
+                { "name": "Custom Tools", "icon": "https://img.icons8.com/?size=100&id=s5NUIabJrb4C&format=png&color=000000" },
+                { "name": "And More+", "icon": "https://img.icons8.com/?size=100&id=12579&format=png&color=000000" }
+            ]
+        },
+        {
+            "category": "Coding & Scripting",
+            "items": [
+                { "name": "Python", "icon": "https://cdn.simpleicons.org/python" },
+                { "name": "Bash", "icon": "https://cdn.simpleicons.org/gnubash" },
+                { "name": "HTML", "icon": "https://cdn.simpleicons.org/html5" },
+                { "name": "JavaScript", "icon": "https://cdn.simpleicons.org/javascript" },
+                { "name": "PHP", "icon": "https://cdn.simpleicons.org/php" },
+                { "name": "C", "icon": "https://cdn.simpleicons.org/c" },
+                { "name": "C++", "icon": "https://cdn.simpleicons.org/c++" },
+                { "name": "SQL", "icon": "https://cdn.simpleicons.org/mysql" },
+                { "name": "Java", "icon": "https://img.icons8.com/?size=100&id=13679&format=png" },
+                { "name": "Kotlin", "icon": "https://cdn.simpleicons.org/kotlin" }
+            ]
+        }
+    ],
+    "writeups": [
+        {
+             "title": "How I Hacked a Website to Get Unlimited Credits",
+             "date": "2026-08-09",
+             "platform": "My Blog",
+             "summary": "A walkthrough of how I discovered a race condition that allowed me to manipulate credit balances – my first writeup.",
+             "markdownFile": "writeups/How-I-Hacked-A-Website-To-Get-Unlimited-Credits.md"
+        }
+    ],
+    "ctfArchive": [
+        {
+            "event": "HackwithIndiaa CTF",
+            "date": "2026",
+            "category": "Web & API",
+            "rank": "Rank 43",
+            "notes": "Practical web and API exploitation; awarded APIsec ACP voucher.",
+            "link": "files/student.png"
+        },
+        {
+            "event": "NahamCon CTF (Placeholder)",
+            "date": "2026",
+            "category": "Web Exploitation",
+            "rank": "Top 10%",
+            "notes": "Solved SSRF, JWT, and race condition web challenges.",
+            "link": "https://ctftime.org"
+        },
+        {
+            "event": "PicoCTF (Placeholder)",
+            "date": "2025",
+            "category": "Web / Forensics",
+            "rank": "Participant",
+            "notes": "Completed web exploitation and binary analysis tracks.",
+            "link": "https://picoctf.org"
+        },
+        {
+            "event": "HackTheBox Cyber Apocalypse (Placeholder)",
+            "date": "2025",
+            "category": "Offensive Web",
+            "rank": "Team Entry",
+            "notes": "Focused on authentication bypass and prototype pollution.",
+            "link": "https://www.hackthebox.com"
+        },
+        {
+            "event": "DEF CON Quals (Placeholder)",
+            "date": "2025",
+            "category": "AppSec",
+            "rank": "Participant",
+            "notes": "Analyzed web services and custom protocol challenges.",
+            "link": "https://defcon.org"
+        }
+    ],
+    "hallOfFame": [
+        {
+            "website": "Self-Hosted Indian E-Commerce VDP",
+            "url": "#report=writeups%2FHow-I-Hacked-A-Website-To-Get-Unlimited-Credits.md",
+            "date": "2026-08",
+            "vulnerability": "Race Condition in Referral Credit System",
+            "reward": "₹10,000 Voucher"
+        },
+        {
+            "website": "Example Fintech Program (Placeholder)",
+            "url": "https://example.com/security-hall-of-fame",
+            "date": "2026-07",
+            "vulnerability": "IDOR on Transaction Export Endpoint",
+            "reward": "Hall of Fame"
+        },
+        {
+            "website": "Example SaaS Platform (Placeholder)",
+            "url": "https://example.com/responsible-disclosure",
+            "date": "2026-05",
+            "vulnerability": "Stored XSS via Markdown Renderer",
+            "reward": "Swag & HoF"
+        },
+        {
+            "website": "Example Cloud Portal (Placeholder)",
+            "url": "https://example.com/bug-bounty",
+            "date": "2026-03",
+            "vulnerability": "OAuth Redirect URI Validation Bypass",
+            "reward": "Hall of Fame"
+        },
+        {
+            "website": "Example Telecom VDP (Placeholder)",
+            "url": "https://example.com/security-acknowledgments",
+            "date": "2026-01",
+            "vulnerability": "Broken Object Level Authorization (BOLA)",
+            "reward": "Acknowledged"
+        }
+    ],
+    "cves": [
+        {
+            "id": "CVE-2026-XXXX (Advisory)",
+            "target": "axeloz/filesharing (< 2.14.3)",
+            "severity": "Medium",
+            "cvss": "5.4",
+            "date": "2026",
+            "summary": "Stored Cross-Site Scripting (XSS) via Markdown javascript: links in bundle description.",
+            "markdownFile": "writeups/Stored-XSS-via-Markdown.md"
+        },
+        {
+            "id": "CVE-2026-0001 (Placeholder)",
+            "target": "Sample Web CMS (< 3.2.1)",
+            "severity": "High",
+            "cvss": "8.1",
+            "date": "2026",
+            "summary": "Authentication bypass via improper JWT signature verification.",
+            "url": "https://cve.mitre.org"
+        },
+        {
+            "id": "CVE-2026-0002 (Placeholder)",
+            "target": "Sample API Gateway (< 1.8.0)",
+            "severity": "Critical",
+            "cvss": "9.1",
+            "date": "2026",
+            "summary": "Server-Side Request Forgery (SSRF) in webhook validation endpoint.",
+            "url": "https://cve.mitre.org"
+        },
+        {
+            "id": "CVE-2025-0003 (Placeholder)",
+            "target": "Sample File Portal (< 2.0.4)",
+            "severity": "High",
+            "cvss": "7.5",
+            "date": "2025",
+            "summary": "Path traversal in archive download handler allowing arbitrary file read.",
+            "url": "https://cve.mitre.org"
+        },
+        {
+            "id": "CVE-2025-0004 (Placeholder)",
+            "target": "Sample Admin Panel (< 4.1.0)",
+            "severity": "Medium",
+            "cvss": "6.1",
+            "date": "2025",
+            "summary": "Reflected XSS in search query parameter bypassing CSP.",
+            "url": "https://cve.mitre.org"
+        }
+    ],
+    "contactLinks": [
+        { "name": "Email", "icon": "https://cdn.simpleicons.org/gmail", "href": "mailto:aliabbashaidar313@gmail.com", "bg": "bg-charcoal hover:bg-white text-white hover:text-obsidian" },
+        { "name": "GitHub", "icon": "https://cdn.simpleicons.org/github", "href": "https://github.com/raqinalasraar", "bg": "bg-charcoal hover:bg-[#2dba4e] text-white" },
+        { "name": "LinkedIn", "icon": "https://img.icons8.com/?size=100&id=8808&format=png&color=000000", "href": "https://www.linkedin.com/in/ali-abbas-haidar-18b76539b", "bg": "bg-charcoal hover:bg-[#0077b5] text-white" }
+    ]
+}

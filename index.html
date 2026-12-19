@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali Abbas Haidar | Raqin Al-Asraar [›_ ]</title>
+    
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C6FF33' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/></svg>">
+    <link rel="alternate" type="application/rss+xml" title="Raqin Al-Asraar Blog RSS" href="feed.xml">
+    <meta name="description" content="Portfolio & Security Blog of Ali Abbas Haidar (Raqin Al-Asraar) - Cybersecurity Researcher & Bug Hunter.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="author" content="Ali Abbas Haidar (Raqin Al-Asraar)">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ali Abbas Haidar | Raqin Al-Asraar — Cybersecurity Researcher">
+    <meta property="og:description" content="Portfolio, Security Archives, and Writeups Blog of Ali Abbas Haidar (Raqin Al-Asraar).">
+    <meta name="theme-color" content="#151315">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    
+    <!-- Marked.js -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Three.js (3D WebGL) -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: 'rgb(var(--c-obsidian) / <alpha-value>)',
+                        charcoal: 'rgb(var(--c-charcoal) / <alpha-value>)',
+                        bluegray: 'rgb(var(--c-muted) / <alpha-value>)',
+                        lightgray: 'rgb(var(--c-text) / <alpha-value>)',
+                        outerspace: 'rgb(var(--c-outer) / <alpha-value>)',
+                        lime: 'rgb(var(--c-accent) / <alpha-value>)',
+                        violet: 'rgb(var(--c-secondary) / <alpha-value>)',
+                    },
+                    fontFamily: {
+                        sans: ['"IBM Plex Sans"', 'sans-serif'],
+                        display: ['"Chakra Petch"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    },
+                    animation: { 
+                        'blink': 'blink 1s step-end infinite',
+                        'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite'
+                    },
+                    keyframes: { blink: { '0%, 100%': { opacity: 1 }, '50%': { opacity: 0 } } }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root, [data-theme="cyber"] {
+            --c-obsidian: 21 19 21;
+            --c-charcoal: 54 55 61;
+            --c-muted: 126 136 148;
+            --c-text: 178 184 194;
+            --c-outer: 85 93 103;
+            --c-accent: 198 255 51;
+            --c-secondary: 125 57 235;
+        }
+        [data-theme="blood"] {
+            --c-obsidian: 0 0 0;
+            --c-charcoal: 42 10 16;
+            --c-muted: 168 152 156;
+            --c-text: 240 236 238;
+            --c-outer: 110 24 38;
+            --c-accent: 255 51 75;
+            --c-secondary: 225 29 72;
+        }
+        body { background-color: rgb(var(--c-obsidian)); color: rgb(var(--c-text)); overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Chakra Petch', sans-serif; letter-spacing: -0.01em; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: rgb(var(--c-obsidian)); }
+        ::-webkit-scrollbar-thumb { background: rgb(var(--c-charcoal)); border-radius: 4px; }
+        
+        .bg-grid {
+            background-size: 30px 30px;
+            background-image: linear-gradient(to right, rgb(var(--c-muted) / 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgb(var(--c-muted) / 0.05) 1px, transparent 1px);
+        }
+        [data-theme="blood"] .bg-grid {
+            background-image: linear-gradient(to right, rgba(255, 51, 75, 0.04) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 51, 75, 0.04) 1px, transparent 1px);
+        }
+        
+        .glass-card {
+            background: rgba(26, 25, 30, 0.88);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgb(var(--c-muted) / 0.16);
+        }
+        [data-theme="blood"] .glass-card {
+            background: rgba(4, 1, 2, 0.94);
+            border-color: rgba(255, 51, 75, 0.25);
+            box-shadow: 0 0 22px rgba(255, 51, 75, 0.08);
+        }
+        [data-theme="blood"] .archive-panel {
+            background: #030102 !important;
+            border-color: rgba(255, 51, 75, 0.26) !important;
+            box-shadow: 0 0 32px rgba(255, 51, 75, 0.09);
+        }
+        [data-theme="blood"] h2 {
+            text-shadow: 0 0 10px rgba(255, 51, 75, 0.26);
+        }
+        [data-theme="blood"] #about-text-container .text-lime {
+            color: #ffffff !important;
+            text-shadow: none !important;
+            border-bottom: 1px solid rgba(255, 51, 75, 0.65);
+        }
+        [data-theme="blood"] #about-text-container .text-violet {
+            color: #ff4d63 !important;
+            text-shadow: none !important;
+        }
+        [data-theme="blood"] .bg-lime {
+            box-shadow: 0 0 14px rgba(255, 51, 75, 0.35);
+        }
+        [data-theme="blood"] .bg-lime.text-obsidian {
+            color: #ffffff !important;
+        }
+        [data-theme="blood"] .logo-pill {
+            background: #000000;
+            border-color: rgba(255, 51, 75, 0.28);
+        }
+
+        /* Loading Screen UI */
+        #cyber-canvas { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+        .term-cursor { display: inline-block; width: 8px; height: 16px; background-color: #C6FF33; animation: blink 1s step-end infinite; vertical-align: middle; }
+
+        /* Isolated Views */
+        .isolated-view { display: none; }
+        .isolated-view.active { display: block; animation: quickFadeIn 0.2s ease forwards; }
+        @keyframes quickFadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        /* Floating Scroll to Top */
+        #scrollTopBtn { transition: opacity 0.3s, transform 0.3s; }
+        #scrollTopBtn.hidden-fab { opacity: 0; pointer-events: none; transform: translateY(20px); }
+
+        /* Scroll-depth focus: active section renders at 1:1 native sharpness; off-center sections recede */
+        main section {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+            transform-origin: center center;
+        }
+        @media (min-width: 768px) {
+            main section.sec-receded {
+                transform: scale(0.95);
+                opacity: 0.55;
+            }
+            main section.sec-focused {
+                transform: none;
+                opacity: 1;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            main section.sec-receded, main section.sec-focused {
+                transform: none !important;
+                opacity: 1 !important;
+            }
+        }
+
+        /* Split-personality name switch + falling red sparks */
+        .hero-name-wrap { position: relative; display: inline-block; }
+        .name-glitch {
+            animation: splitGlitch 0.28s steps(2, end);
+        }
+        @keyframes splitGlitch {
+            0% { transform: translate(0, 0); text-shadow: -2px 0 #ef4444, 2px 0 #7D39EB; opacity: 0.85; }
+            35% { transform: translate(-3px, 1px) skewX(-4deg); text-shadow: 3px 0 #ef4444, -2px 0 #C6FF33; opacity: 0.6; }
+            70% { transform: translate(2px, -1px) skewX(2deg); text-shadow: -2px 0 #ff3b3b, 2px 0 #7D39EB; opacity: 0.9; }
+            100% { transform: translate(0, 0); text-shadow: none; opacity: 1; }
+        }
+        .red-spark {
+            position: absolute;
+            pointer-events: none;
+            width: 3px;
+            height: 6px;
+            border-radius: 999px;
+            background: radial-gradient(circle, #ffffff 0%, #ff3b3b 45%, #991b1b 100%);
+            box-shadow: 0 0 8px #ef4444;
+            animation: sparkFall var(--dur, 1.1s) cubic-bezier(0.32, 0, 0.67, 0.2) forwards;
+        }
+        @keyframes sparkFall {
+            0% { opacity: 1; transform: translate(0, 0) scale(1); }
+            60% { opacity: 0.9; }
+            100% { opacity: 0; transform: translate(var(--dx, 0px), var(--dy, 72px)) scale(0.3); }
+        }
+
+        /* Tactical Dossier Card (Homepage) */
+        .dossier-card {
+            position: relative;
+            background: rgb(var(--c-obsidian) / 0.94);
+            border: 1px solid rgb(var(--c-charcoal) / 0.95);
+            border-top: 2px solid rgb(var(--c-secondary) / 0.7);
+            border-radius: 6px;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+        .dossier-card::before, .dossier-card::after {
+            content: ''; position: absolute; width: 10px; height: 10px;
+            border-color: rgb(var(--c-accent) / 0); transition: border-color 0.22s ease; pointer-events: none;
+        }
+        .dossier-card::before { bottom: -1px; left: -1px; border-bottom: 2px solid; border-left: 2px solid; }
+        .dossier-card::after { bottom: -1px; right: -1px; border-bottom: 2px solid; border-right: 2px solid; }
+        .dossier-card:hover {
+            transform: translateY(-2px);
+            border-color: rgb(var(--c-accent) / 0.45);
+            border-top-color: rgb(var(--c-accent));
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+        }
+        .dossier-card:hover::before, .dossier-card:hover::after {
+            border-color: rgb(var(--c-accent) / 0.85);
+        }
+
+        /* Sleek dark icon tile for official logos */
+        .logo-pill {
+            background: rgba(21, 19, 21, 0.75);
+            border: 1px solid rgba(126, 136, 148, 0.22);
+            border-radius: 8px;
+            padding: 5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .icon-invert {
+            filter: brightness(0) invert(0.92);
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-lightgray font-sans antialiased min-h-[100dvh] flex flex-col relative z-0">
+
+    <div class="fixed inset-0 bg-grid z-[-1] pointer-events-none"></div>
+
+    <!-- BROWSER TOP NAV -->
+    <nav class="fixed top-0 w-full z-40 bg-obsidian/90 backdrop-blur-md border-b border-charcoal/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="#main" class="flex items-center gap-2.5 cursor-pointer">
+                    <svg class="w-5 h-5 text-lime" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9.5 10l2.5 2-2.5 2M13 14h2"/></svg>
+                    <span class="text-white font-display font-bold text-lg tracking-tight">Raqin<span class="text-violet">.</span>Al-Asraar</span>
+                </a>
+                <div class="hidden md:flex items-center space-x-5" id="desktop-nav">
+                    <a href="#main" class="nav-link text-sm font-mono text-lime hover:text-white transition-colors">Main</a>
+                    <a href="#about" class="nav-link text-sm font-mono text-bluegray hover:text-white transition-colors">About</a>
+                    <a href="#experience" class="nav-link text-sm font-mono text-bluegray hover:text-white transition-colors">Experience</a>
+                    <a href="#certifications" class="nav-link text-sm font-mono text-bluegray hover:text-white transition-colors">Certs</a>
+                    <a href="#archives" class="nav-link text-sm font-mono text-bluegray hover:text-white transition-colors">Archives</a>
+                    <a href="#skills" class="nav-link text-sm font-mono text-bluegray hover:text-white transition-colors">Skills</a>
+                    <a href="projects.html" class="nav-link text-sm font-mono text-bluegray hover:text-white transition-colors">Projects</a>
+                    <a href="blog.html" class="nav-link text-sm font-mono text-bluegray hover:text-lime transition-colors">Blog</a>
+                    <a href="#contact" class="nav-link text-sm font-mono text-bluegray hover:text-white transition-colors">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MOBILE BOTTOM NAV -->
+    <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-3 left-3 right-3 z-40 glass-card rounded-2xl border border-outerspace shadow-[0_0_20px_rgba(0,0,0,0.8)] transition-transform duration-300">
+        <div class="flex justify-around items-center p-2.5 relative">
+            <a href="#main" class="mobile-nav-btn flex flex-col items-center gap-1 text-lime" data-target="main">
+                <i data-lucide="home" class="w-4 h-4"></i><span class="text-[10px] font-mono">Main</span>
+            </a>
+            <a href="#about" class="mobile-nav-btn flex flex-col items-center gap-1 text-bluegray" data-target="about">
+                <i data-lucide="user" class="w-4 h-4"></i><span class="text-[10px] font-mono">About</span>
+            </a>
+            <a href="#archives" class="mobile-nav-btn flex flex-col items-center gap-1 text-bluegray" data-target="archives">
+                <i data-lucide="archive" class="w-4 h-4"></i><span class="text-[10px] font-mono">Archives</span>
+            </a>
+            <a href="blog.html" class="mobile-nav-btn flex flex-col items-center gap-1 text-bluegray" data-target="writeups">
+                <i data-lucide="book-open" class="w-4 h-4"></i><span class="text-[10px] font-mono">Blog</span>
+            </a>
+            <a href="#contact" class="mobile-nav-btn flex flex-col items-center gap-1 text-bluegray" data-target="contact">
+                <i data-lucide="mail" class="w-4 h-4"></i><span class="text-[10px] font-mono">Contact</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- SCROLL TO TOP FAB (Mobile) -->
+    <button id="scrollTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="hidden-fab md:hidden fixed right-4 bottom-24 z-50 bg-charcoal text-lime p-3 rounded-full border border-lime/50 shadow-[0_0_15px_rgba(198,255,51,0.3)] hover:bg-obsidian">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+
+    <!-- ISOLATED VIEW: Writeups Blog / Tools -->
+    <div id="isolated-container" class="isolated-view pt-24 pb-24 px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full min-h-screen">
+        <a href="#main" class="inline-flex mb-8 text-lime items-center gap-2 hover:text-white transition-colors font-mono border border-lime/30 bg-lime/10 px-4 py-2 rounded-lg backdrop-blur-md">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Return to Main Server
+        </a>
+        <div id="isolated-content"></div>
+    </div>
+
+    <!-- ISOLATED VIEW: Markdown Reader -->
+    <div id="markdown-reader" class="isolated-view fixed inset-0 z-[100] bg-obsidian/95 backdrop-blur-xl overflow-y-auto w-full h-[100dvh]">
+        <div id="reader-progress" class="sticky top-0 left-0 h-1 bg-gradient-to-r from-violet to-lime z-50 transition-[width] duration-75" style="width:0%"></div>
+        <div class="max-w-4xl mx-auto px-4 py-8 md:py-14 pb-32">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+                <button onclick="window.history.back()" class="text-lime flex items-center gap-2 hover:text-white transition-colors font-mono text-sm">
+                    <i data-lucide="arrow-left" class="w-5 h-5"></i> Close Report
+                </button>
+                <button id="copy-report-link" class="text-xs font-mono px-3 py-1.5 rounded border border-outerspace text-lightgray hover:border-lime hover:text-lime transition-colors flex items-center gap-1.5">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Link
+                </button>
+            </div>
+            <div class="bg-charcoal/30 border border-outerspace rounded-xl p-6 md:p-10 shadow-[0_0_30px_rgba(0,0,0,0.5)]">
+                <article id="markdown-content" class="prose prose-invert max-w-none font-sans prose-a:text-lime prose-code:text-lime prose-blockquote:border-lime"></article>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTINUOUS SCROLL VIEW -->
+    <main id="main-scroll-view" class="flex-grow pt-24 pb-28 md:pb-16 px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full space-y-28">
+        
+        <!-- MAIN HERO -->
+        <section id="main" class="scroll-mt-32 min-h-[72vh] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 flex flex-col items-start" id="hero-intro-col">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-charcoal/40 border border-lime/25 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-lime"></span>
+                    <span class="text-[11px] font-mono text-lime tracking-wider uppercase">Security Researcher · Available</span>
+                </div>
+                <div class="hero-name-wrap mb-4" id="hero-name-wrap">
+                    <h1 id="hero-name" class="text-4xl sm:text-5xl md:text-7xl font-bold text-white tracking-tight leading-tight">
+                        Ali Abbas Haidar
+                    </h1>
+                </div>
+                <h2 class="text-xl sm:text-2xl md:text-3xl text-bluegray font-light mb-6 min-h-[2.25rem]">
+                    <span class="text-violet font-mono">&gt;</span> <span id="typewriter-text" class="text-lime font-mono"></span><span class="animate-blink text-lime">_</span>
+                </h2>
+                <p class="max-w-2xl text-base sm:text-lg mb-8 leading-relaxed text-lightgray">
+                    There is a hidden narrative within every system. I look beyond the surface to uncover logic flaws—driven by a methodical pursuit of truth and the quiet defense of digital integrity. I hunt vulnerabilities to secure the cyberspace and protect its users.
+                </p>
+                <div class="flex flex-wrap gap-3 sm:gap-4 mt-1">
+                    <a id="hero-writeups-btn" href="blog.html" class="bg-lime text-obsidian px-5 py-2.5 rounded-lg font-bold hover:bg-white transition-colors duration-200 flex items-center gap-2 text-sm sm:text-base">
+                        <i data-lucide="file-text" class="w-4 h-4"></i> Read Writeups
+                    </a>
+                    <a id="hero-tools-btn" href="projects.html" class="glass-card hover:border-violet text-white px-5 py-2.5 rounded-lg font-medium hover:bg-violet/10 transition-colors duration-200 flex items-center gap-2 text-sm sm:text-base">
+                        <i data-lucide="terminal-square" class="w-4 h-4 text-violet"></i> View Projects
+                    </a>
+                    <a id="hero-resume-btn" href="files/python-for-cybersecurity.pdf" download class="glass-card hover:border-lime text-lime px-5 py-2.5 rounded-lg font-mono font-medium hover:bg-lime/10 transition-colors duration-200 flex items-center gap-2 text-sm sm:text-base">
+                        <i data-lucide="download" class="w-4 h-4"></i> <span>Download Resume</span>
+                    </a>
+                </div>
+                <div id="hero-stats-bar" class="w-full max-w-xl grid grid-cols-3 gap-4 mt-10 pt-6 border-t border-charcoal/80 font-mono">
+                    <div>
+                        <div class="text-xl sm:text-2xl font-display font-bold text-white" id="stat-cves">00</div>
+                        <div class="text-[11px] text-bluegray uppercase tracking-wider">CVEs</div>
+                    </div>
+                    <div>
+                        <div class="text-xl sm:text-2xl font-display font-bold text-white" id="stat-writeups">00</div>
+                        <div class="text-[11px] text-bluegray uppercase tracking-wider">Writeups</div>
+                    </div>
+                    <div>
+                        <div class="text-xl sm:text-2xl font-display font-bold text-lime" id="stat-vulns">00</div>
+                        <div class="text-[11px] text-bluegray uppercase tracking-wider">Vulns Discovered</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 relative flex flex-col items-center" id="mini-decor-card">
+                <div class="w-full flex items-center justify-between text-xs font-mono text-lightgray px-1 mb-1">
+                    <span class="flex items-center gap-1.5 text-red-400 font-semibold"><span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span> LIVE THREAT GLOBE · 45D</span>
+                    <span id="globe-feed-status" class="text-[11px] text-lightgray">SYNCING...</span>
+                </div>
+                <div id="three-decor-wrap" class="relative w-full aspect-square max-w-[440px] mx-auto cursor-grab active:cursor-grabbing overflow-hidden">
+                    <div id="globe-labels-layer" class="absolute inset-0 pointer-events-none"></div>
+                    <div class="absolute bottom-2 right-2 z-20 flex flex-col gap-1">
+                        <button type="button" id="globe-zoom-in" title="Zoom In" class="w-7 h-7 rounded-md bg-black/80 border border-red-900/60 text-white hover:border-red-400 text-xs font-mono flex items-center justify-center transition-colors">+</button>
+                        <button type="button" id="globe-zoom-out" title="Zoom Out" class="w-7 h-7 rounded-md bg-black/80 border border-red-900/60 text-white hover:border-red-400 text-xs font-mono flex items-center justify-center transition-colors">−</button>
+                        <button type="button" id="globe-zoom-reset" title="Reset View" class="w-7 h-7 rounded-md bg-black/80 border border-red-900/60 text-lightgray hover:border-red-400 text-[10px] font-mono flex items-center justify-center transition-colors">⟲</button>
+                    </div>
+                </div>
+                <div id="globe-event-bar" class="w-full mt-2 rounded-xl bg-obsidian/90 border border-red-900/60 px-3.5 py-2.5 backdrop-blur-md text-xs font-mono min-h-[64px] flex flex-col justify-center shadow-lg">
+                    <span class="text-lightgray">Scanning recent CVEs &amp; major disclosures...</span>
+                </div>
+                <div id="globe-event-dots" class="w-full flex flex-wrap gap-1.5 mt-2"></div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="scroll-mt-28">
+            <div class="pb-4 mb-8 border-b border-charcoal/80 border-l-4 border-l-violet pl-4">
+                <span class="text-xs font-mono text-violet uppercase tracking-widest block mb-1">01 // Profile</span>
+                <h2 class="text-4xl sm:text-5xl font-bold text-white tracking-tight">Whoami</h2>
+            </div>
+            <div class="max-w-4xl space-y-5 text-base sm:text-lg" id="about-text-container"></div>
+            <blockquote id="quote-block" class="mt-8 max-w-2xl border-l-2 border-violet/70 pl-5 py-1">
+                <p id="quote-text" class="text-base sm:text-lg italic text-white/90 leading-relaxed"></p>
+                <footer id="quote-author" class="mt-2 text-xs font-mono text-bluegray"></footer>
+            </blockquote>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section id="experience" class="scroll-mt-28">
+            <div class="pb-4 mb-10 border-b border-charcoal/80 border-l-4 border-l-lime pl-4">
+                <span class="text-xs font-mono text-lime uppercase tracking-widest block mb-1">02 // Track Record</span>
+                <h2 class="text-4xl sm:text-5xl font-bold text-white tracking-tight">Experience</h2>
+            </div>
+            <div class="relative border-l border-charcoal ml-3 sm:ml-4 space-y-8" id="experience-container"></div>
+        </section>
+
+        <!-- CERTIFICATIONS -->
+        <section id="certifications" class="scroll-mt-28">
+            <div class="pb-4 mb-10 border-b border-charcoal/80 border-l-4 border-l-violet pl-4">
+                <span class="text-xs font-mono text-violet uppercase tracking-widest block mb-1">03 // Credentials</span>
+                <h2 class="text-4xl sm:text-5xl font-bold text-white tracking-tight">Certifications</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="certs-container"></div>
+        </section>
+
+        <!-- SECURITY ARCHIVES (CTF · HALL OF FAME · CVE) -->
+        <section id="archives" class="scroll-mt-28">
+            <div class="flex flex-wrap items-end justify-between gap-4 pb-4 mb-6 border-b border-charcoal/80 border-l-4 border-l-lime pl-4">
+                <div>
+                    <span class="text-xs font-mono text-lime uppercase tracking-widest block mb-1">04 // Disclosures &amp; CTFs</span>
+                    <h2 class="text-4xl sm:text-5xl font-bold text-white tracking-tight">Security Archives</h2>
+                </div>
+                <div class="inline-flex flex-wrap gap-1.5 p-1 rounded-xl bg-obsidian/90 border border-charcoal" id="archive-tabs">
+                    <button type="button" data-archive-tab="ctf" class="archive-tab-btn px-4 py-2 rounded-lg font-mono text-xs font-semibold bg-lime text-obsidian transition-all">CTF Archive</button>
+                    <button type="button" data-archive-tab="hof" class="archive-tab-btn px-4 py-2 rounded-lg font-mono text-xs font-semibold text-bluegray hover:text-white transition-all">Hall of Fame</button>
+                    <button type="button" data-archive-tab="cve" class="archive-tab-btn px-4 py-2 rounded-lg font-mono text-xs font-semibold text-bluegray hover:text-white transition-all">CVE Archive</button>
+                </div>
+            </div>
+            <div id="archives-container" class="archive-panel rounded-xl border border-charcoal bg-[#18171C]/90 divide-y divide-charcoal/70 overflow-hidden shadow-[0_12px_40px_rgba(0,0,0,0.35)]"></div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills" class="scroll-mt-28">
+            <div class="pb-4 mb-10 border-b border-charcoal/80 border-l-4 border-l-lime pl-4">
+                <span class="text-xs font-mono text-lime uppercase tracking-widest block mb-1">05 // Capabilities</span>
+                <h2 class="text-4xl sm:text-5xl font-bold text-white tracking-tight">Technical Arsenal</h2>
+            </div>
+            <div class="space-y-10" id="skills-container"></div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="scroll-mt-28 pb-10">
+            <div class="pb-4 mb-10 border-b border-charcoal/80 border-l-4 border-l-violet pl-4">
+                <span class="text-xs font-mono text-violet uppercase tracking-widest block mb-1">06 // Connect</span>
+                <h2 class="text-4xl sm:text-5xl font-bold text-white tracking-tight">Initiate Connection</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6" id="contact-links-container"></div>
+            <div id="custom-emails-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+    </main>
+
+    <!-- RESPONSIVE CERTIFICATE / DOCUMENT MODAL -->
+    <dialog id="cert-modal" class="m-auto w-[94vw] max-w-4xl max-h-[90dvh] rounded-2xl bg-obsidian border border-outerspace text-white p-0 shadow-2xl backdrop:bg-black/85 backdrop:backdrop-blur-sm overflow-hidden">
+        <div class="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-charcoal bg-obsidian/90">
+            <div class="min-w-0">
+                <span class="text-[10px] font-mono text-lime uppercase tracking-widest block">Credential Viewer</span>
+                <h3 id="cert-modal-title" class="text-sm sm:text-base font-bold text-white truncate">Certificate</h3>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <div id="cert-zoom-controls" class="hidden items-center gap-1 mr-1">
+                    <button type="button" id="cert-zoom-out" title="Zoom Out" class="w-7 h-7 rounded-md border border-outerspace text-xs font-mono text-lightgray hover:border-lime hover:text-white flex items-center justify-center">−</button>
+                    <button type="button" id="cert-zoom-reset" title="Reset Zoom" class="px-2 h-7 rounded-md border border-outerspace text-[11px] font-mono text-lightgray hover:border-lime hover:text-white flex items-center justify-center">100%</button>
+                    <button type="button" id="cert-zoom-in" title="Zoom In" class="w-7 h-7 rounded-md border border-outerspace text-xs font-mono text-lightgray hover:border-lime hover:text-white flex items-center justify-center">+</button>
+                </div>
+                <a id="cert-modal-ext" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg border border-outerspace text-xs font-mono text-lightgray hover:border-lime hover:text-lime transition-colors inline-flex items-center gap-1.5">
+                    <span class="hidden sm:inline">Open Tab</span> <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                </a>
+                <button type="button" id="cert-modal-close" aria-label="Close modal" class="w-8 h-8 rounded-lg border border-outerspace text-lightgray hover:border-red-400 hover:text-white flex items-center justify-center transition-colors">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+        <div id="cert-modal-body" class="p-3 sm:p-5 flex items-center justify-center bg-obsidian/60 overflow-auto max-h-[76dvh]"></div>
+    </dialog>
+
+    <footer class="border-t border-charcoal/80 bg-obsidian/90 py-8 mb-16 md:mb-0">
+        <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-bluegray">
+            <div>Ali Abbas Haidar · <span class="text-white">Raqin Al-Asraar</span></div>
+            <div class="flex flex-wrap items-center gap-5">
+                <a href="blog.html" class="hover:text-lime transition-colors">Blog</a>
+                <a href="#archives" class="hover:text-lime transition-colors">Archives</a>
+                <a href="projects.html" class="hover:text-lime transition-colors">Projects</a>
+                <a href="#contact" class="hover:text-lime transition-colors">Contact</a>
+                <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="text-lime hover:text-white transition-colors">Top ↑</button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let configData = null;
+        let activeArchiveTab = 'ctf';
+
+        const escapeHtml = (s = '') => String(s)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+        function sanitizeHtml(html) {
+            const tpl = document.createElement('template');
+            tpl.innerHTML = html;
+            tpl.content.querySelectorAll('script, iframe, object, embed').forEach(el => el.remove());
+            tpl.content.querySelectorAll('*').forEach(el => {
+                for (const attr of [...el.attributes]) {
+                    if (attr.name.toLowerCase().startsWith('on')) el.removeAttribute(attr.name);
+                }
+                if (el.hasAttribute('href')) {
+                    const v = el.getAttribute('href').trim();
+                    if (!/^(https?:|mailto:|#|\/|\.\/|\.\.\/)/i.test(v) && /^[a-z]+:/i.test(v)) {
+                        el.setAttribute('href', '#');
+                    }
+                }
+                if (el.tagName === 'IMG') {
+                    const src = el.getAttribute('src') || '';
+                    const m = src.match(/\/images\/([^/?#]+)$/);
+                    if (m) {
+                        el.addEventListener('error', function () {
+                            if (!this.dataset.fb) { this.dataset.fb = '1'; this.src = 'images/' + m[1]; }
+                        });
+                    }
+                }
+            });
+            return tpl.innerHTML;
+        }
+
+        function initNetworkBackground() {}
+
+        function parseConfigWithComments(raw = '') {
+            // Strip // and /* */ comments while preserving // inside quoted strings (e.g. https://...)
+            const stripped = raw.replace(/"(?:\\.|[^"\\])*"|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, m => (m.startsWith('"') ? m : ''));
+            // Also strip trailing commas before } or ]
+            const clean = stripped.replace(/,\s*([}\]])/g, '$1');
+            return JSON.parse(clean);
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            initNetworkBackground();
+            try {
+                const response = await fetch('config/config.txt', { cache: 'no-store' });
+                if (!response.ok) throw new Error();
+                configData = parseConfigWithComments(await response.text());
+            } catch {
+                configData = {
+                    heroTypingWords: ["Cybersecurity Researcher"],
+                    about: { paragraphs: [], terminalCmds: [{ cmd: "whoami", output: "Raqin Al-Asraar" }] },
+                    experience: [], certifications: [], ctfArchive: [], hallOfFame: [], cves: [],
+                    projects: [], skills: [], writeups: [], contactLinks: [], customEmails: []
+                };
+            }
+
+            buildUI();
+            lucide.createIcons();
+            typeWriter();
+            setupScrollObservers();
+            handleHash();
+            if (isEnabled('splitNameSparks')) initSplitNameSparks();
+
+            window.addEventListener('hashchange', handleHash);
+        });
+
+        function handleHash() {
+            const hash = window.location.hash;
+            if (hash.startsWith('#report=')) {
+                openIsolatedView('none');
+                loadMarkdown(decodeURIComponent(hash.split('=')[1]));
+                return;
+            } else {
+                closeReader();
+            }
+            if (hash === '#writeups') {
+                openIsolatedView('writeups');
+            } else if (hash === '#tools') {
+                openIsolatedView('projects');
+            } else {
+                closeIsolatedViews();
+                if (hash && document.querySelector(hash)) {
+                    document.querySelector(hash).scrollIntoView({ behavior: 'smooth' });
+                } else if (!hash) {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }
+        }
+
+        const isEnabled = (key) => configData?.features?.[key] !== false;
+
+        function applyFeatureToggles() {
+            const hideEl = (el) => { if (el) el.style.display = 'none'; };
+
+            // Hero features
+            if (!isEnabled('threatGlobe')) {
+                hideEl(document.getElementById('mini-decor-card'));
+                const intro = document.getElementById('hero-intro-col');
+                if (intro) { intro.classList.remove('lg:col-span-7'); intro.classList.add('lg:col-span-12'); }
+            }
+            if (!isEnabled('heroStats')) hideEl(document.getElementById('hero-stats-bar'));
+            if (!isEnabled('resumeButton')) hideEl(document.getElementById('hero-resume-btn'));
+            if (!isEnabled('writeups')) hideEl(document.getElementById('hero-writeups-btn'));
+            if (!isEnabled('projects')) hideEl(document.getElementById('hero-tools-btn'));
+            if (!isEnabled('customEmails')) hideEl(document.getElementById('custom-emails-container'));
+            if (!isEnabled('quote') || !configData.quote?.text) hideEl(document.getElementById('quote-block'));
+
+            // Main sections + matching nav/footer links
+            const sectionFlags = [
+                ['about', 'about'],
+                ['experience', 'experience'],
+                ['certifications', 'certifications'],
+                ['archives', 'archives'],
+                ['skills', 'skills'],
+                ['contact', 'contact'],
+            ];
+            let secNum = 1;
+            sectionFlags.forEach(([id, flag]) => {
+                const sec = document.getElementById(id);
+                if (!isEnabled(flag)) {
+                    hideEl(sec);
+                    document.querySelectorAll(`a[href="#${id}"], [data-target="${id}"]`).forEach(hideEl);
+                } else if (sec) {
+                    const eyebrow = sec.querySelector('span.uppercase');
+                    if (eyebrow && eyebrow.textContent.includes('//')) {
+                        const label = eyebrow.textContent.split('//')[1].trim();
+                        eyebrow.textContent = `${String(secNum++).padStart(2, '0')} // ${label}`;
+                    }
+                }
+            });
+
+            if (!isEnabled('writeups')) document.querySelectorAll('a[href="blog.html"], a[href="#writeups"], [data-target="writeups"]').forEach(hideEl);
+            if (!isEnabled('projects')) document.querySelectorAll('a[href="projects.html"], a[href="#tools"], [data-target="tools"]').forEach(hideEl);
+        }
+
+        function applyThemeFromConfig() {
+            const themeName = (configData?.theme || 'cyber').toLowerCase() === 'blood' ? 'blood' : 'cyber';
+            document.documentElement.setAttribute('data-theme', themeName);
+            const metaTheme = document.querySelector('meta[name="theme-color"]');
+            if (metaTheme) metaTheme.setAttribute('content', themeName === 'blood' ? '#000000' : '#151315');
+        }
+
+        function buildUI() {
+            applyThemeFromConfig();
+            applyFeatureToggles();
+            // Hero live stats from config.json
+            const sc = document.getElementById('stat-cves');
+            const sw = document.getElementById('stat-writeups');
+            const sv = document.getElementById('stat-vulns');
+            if (sc) sc.textContent = String((configData.cves || []).length).padStart(2, '0');
+            if (sw) sw.textContent = String((configData.writeups || []).length).padStart(2, '0');
+            if (sv) sv.textContent = String(configData.vulnsDiscovered ?? (configData.hallOfFame || []).length).padStart(2, '0');
+
+            // Resume button from config.json
+            if (configData.resume?.url) {
+                const rBtn = document.getElementById('hero-resume-btn');
+                rBtn.href = configData.resume.url;
+                rBtn.querySelector('span').textContent = configData.resume.label || 'Download Resume';
+            }
+
+            document.getElementById('about-text-container').innerHTML = (configData.about?.paragraphs || []).map(p => `<p class="leading-relaxed text-lightgray">${p}</p>`).join('');
+            if (configData.quote?.text) {
+                document.getElementById('quote-text').textContent = `“${configData.quote.text}”`;
+                document.getElementById('quote-author').textContent = configData.quote.author ? `— ${configData.quote.author}` : '';
+            }
+
+            document.getElementById('experience-container').innerHTML = (configData.experience || []).map((exp, idx) => {
+                const docBtn = exp.documentLink && exp.documentLink !== '#'
+                    ? `<button type="button" onclick="openCertModal('${escapeHtml(exp.documentLink)}', '${escapeHtml(exp.title)}')" class="mt-4 inline-flex items-center gap-2 text-xs font-mono text-lime border border-lime/30 bg-lime/10 hover:bg-lime hover:text-obsidian px-3 py-2 rounded transition-all"><i data-lucide="external-link" class="w-4 h-4"></i> ${escapeHtml(exp.documentName || 'View Document')}</button>`
+                    : '';
+                return `
+                <div class="relative pl-6 sm:pl-10 group">
+                    <div class="absolute left-[-9px] top-1.5 w-4 h-4 rounded-full bg-violet border-4 border-obsidian group-hover:bg-lime transition-all duration-300"></div>
+                    <div class="dossier-card overflow-hidden">
+                        <div class="px-5 py-2 border-b border-charcoal/80 bg-charcoal/20 flex items-center justify-between text-[11px] font-mono">
+                            <span class="text-lime font-bold">EXP // ${String(idx + 1).padStart(2, '0')}</span>
+                            <span class="text-bluegray">${escapeHtml(exp.date)}</span>
+                        </div>
+                        <div class="p-5 sm:p-6">
+                            <h3 class="text-xl font-bold text-white">${escapeHtml(exp.title)}</h3>
+                            <h4 class="text-bluegray mb-3 text-sm font-mono">${escapeHtml(exp.organization)}</h4>
+                            <p class="text-lightgray leading-relaxed text-sm sm:text-base">${escapeHtml(exp.description)}</p>
+                            ${docBtn}
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+
+            const needsInvert = (url = '') => /color=000000|simpleicons\.org\/(owasp|openbugbounty|wappalyzer|gnubash|mysql|github)/i.test(url);
+
+            document.getElementById('certs-container').innerHTML = (configData.certifications || []).map((cert, idx) => {
+                const hasLink = cert.documentLink && !cert.documentLink.startsWith('#');
+                const inv = needsInvert(cert.icon) ? 'icon-invert' : '';
+                const inner = `
+                    <div class="px-5 py-2 border-b border-charcoal/80 bg-charcoal/20 flex items-center justify-between text-[10px] font-mono w-full">
+                        <span class="text-bluegray">CERT // ${String(idx + 1).padStart(2, '0')}</span>
+                        <span class="px-2 py-0.5 rounded bg-${escapeHtml(cert.statusColor)}/10 text-${escapeHtml(cert.statusColor)} border border-${escapeHtml(cert.statusColor)}/30 uppercase tracking-wider">${escapeHtml(cert.status)}</span>
+                    </div>
+                    <div class="p-5 sm:p-6 flex flex-col flex-1 w-full">
+                        <div class="flex items-center gap-3.5 mb-4">
+                            <span class="logo-pill w-11 h-11"><img src="${escapeHtml(cert.icon)}" class="w-7 h-7 object-contain ${inv}" alt="${escapeHtml(cert.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"/><span style="display:none" class="text-lime"><i data-lucide="award" class="w-6 h-6"></i></span></span>
+                            <div class="min-w-0">
+                                <h3 class="text-lg font-bold text-white leading-snug ${hasLink ? 'group-hover:text-lime' : ''} transition-colors">${escapeHtml(cert.name)}</h3>
+                                <p class="text-bluegray text-xs font-mono truncate">${escapeHtml(cert.issuer)}</p>
+                            </div>
+                        </div>
+                        <div class="mt-auto pt-3 border-t border-outerspace/40 flex justify-between items-center">
+                            <span class="text-xs text-bluegray font-mono">${escapeHtml(cert.date)}</span>
+                            ${hasLink ? `<span class="text-xs text-lime font-mono flex items-center gap-1">Inspect <i data-lucide="external-link" class="w-3 h-3"></i></span>` : `<span class="text-xs text-bluegray font-mono">${escapeHtml(cert.status)}</span>`}
+                        </div>
+                    </div>`;
+                return hasLink
+                    ? `<button type="button" onclick="openCertModal('${escapeHtml(cert.documentLink)}', '${escapeHtml(cert.name)}')" class="text-left dossier-card overflow-hidden flex flex-col group">${inner}</button>`
+                    : `<div class="dossier-card overflow-hidden flex flex-col">${inner}</div>`;
+            }).join('');
+
+            // Archives tabs with live counts & feature toggles
+            const tabFlags = { ctf: 'ctfArchive', hof: 'hallOfFame', cve: 'cveArchive' };
+            const enabledTabs = ['ctf', 'hof', 'cve'].filter(k => isEnabled(tabFlags[k]));
+            if (!enabledTabs.length) {
+                const arcSec = document.getElementById('archives');
+                if (arcSec) arcSec.style.display = 'none';
+                document.querySelectorAll('a[href="#archives"], [data-target="archives"]').forEach(el => el.style.display = 'none');
+            } else {
+                if (!enabledTabs.includes(activeArchiveTab)) activeArchiveTab = enabledTabs[0];
+                const tabCounts = {
+                    ctf: (configData.ctfArchive || []).length,
+                    hof: (configData.hallOfFame || []).length,
+                    cve: (configData.cves || []).length
+                };
+                const tabLabels = { ctf: 'CTF Archive', hof: 'Hall of Fame', cve: 'CVE Archive' };
+                const syncArchiveTabs = () => {
+                    document.querySelectorAll('.archive-tab-btn').forEach(b => {
+                        const key = b.dataset.archiveTab;
+                        if (!enabledTabs.includes(key)) { b.style.display = 'none'; return; }
+                        const on = key === activeArchiveTab;
+                        b.textContent = `${tabLabels[key]} [${String(tabCounts[key]).padStart(2, '0')}]`;
+                        b.className = `archive-tab-btn px-4 py-2 rounded-lg font-mono text-xs font-semibold transition-all ${on ? 'bg-lime text-obsidian shadow-sm' : 'text-bluegray hover:text-white'}`;
+                    });
+                };
+                document.querySelectorAll('.archive-tab-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        activeArchiveTab = btn.dataset.archiveTab;
+                        syncArchiveTabs();
+                        renderArchives();
+                    });
+                });
+                syncArchiveTabs();
+                renderArchives();
+            }
+
+            document.getElementById('skills-container').innerHTML = (configData.skills || []).map(s => `
+                <div>
+                    <h3 class="text-lg font-mono text-white mb-4 flex items-center gap-2"><span class="text-violet">&gt;</span> ${escapeHtml(s.category)}</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                        ${(s.items || []).map(item => {
+                            const isSvg = (item.icon || '').startsWith('svg:');
+                            const iconHtml = isSvg
+                                ? `<i data-lucide="${escapeHtml(item.icon.slice(4))}" class="w-4 h-4 text-lime"></i>`
+                                : `<img src="${escapeHtml(item.icon)}" class="w-5 h-5 object-contain ${needsInvert(item.icon) ? 'icon-invert' : ''}" alt="${escapeHtml(item.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"/><span style="display:none" class="text-lime"><i data-lucide="shield" class="w-4 h-4"></i></span>`;
+                            return `
+                            <div class="dossier-card flex items-center gap-3 px-3.5 py-2.5 text-sm font-semibold text-white group">
+                                <span class="logo-pill w-9 h-9 group-hover:border-lime/40 transition-colors">${iconHtml}</span>
+                                <span class="truncate group-hover:text-lime transition-colors">${escapeHtml(item.name)}</span>
+                            </div>`;
+                        }).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('contact-links-container').innerHTML = (configData.contactLinks || []).map(link => `
+                <a href="${escapeHtml(link.href)}" ${link.href.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''} class="dossier-card flex items-center justify-between gap-3 p-4 font-bold text-base text-white group">
+                    <span class="flex items-center gap-3"><img src="${escapeHtml(link.icon)}" class="w-5 h-5 object-contain" style="filter: brightness(0) invert(1);" alt="${escapeHtml(link.name)}" /> <span class="group-hover:text-lime transition-colors">${escapeHtml(link.name)}</span></span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-bluegray group-hover:text-lime transition-colors"></i>
+                </a>
+            `).join('');
+
+            // Custom Emails from config.json
+            const emails = [...(configData.customEmails || [])];
+            (configData.contactLinks || []).forEach(l => {
+                if (l.href?.startsWith('mailto:')) {
+                    const addr = l.href.slice(7);
+                    if (!emails.some(e => e.address.toLowerCase() === addr.toLowerCase())) {
+                        emails.push({ label: l.name || 'Email', address: addr });
+                    }
+                }
+            });
+            document.getElementById('custom-emails-container').innerHTML = emails.map(em => `
+                <div class="dossier-card p-4 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <div class="text-[10px] font-mono uppercase tracking-wider text-lime">${escapeHtml(em.label)}</div>
+                        <div class="text-sm font-mono text-white break-all">${escapeHtml(em.address)}</div>
+                    </div>
+                    <button type="button" onclick="copyEmail('${escapeHtml(em.address)}', this)" class="px-3 py-1.5 rounded-lg border border-outerspace text-xs font-mono text-lightgray hover:border-lime hover:text-lime transition-colors shrink-0">Copy</button>
+                </div>
+            `).join('');
+        }
+
+        function renderArchives() {
+            const box = document.getElementById('archives-container');
+            const actionCls = 'px-3 py-1.5 rounded-lg border border-outerspace/70 text-xs font-mono text-lightgray group-hover:border-lime/60 group-hover:text-lime transition-colors inline-flex items-center gap-1.5 shrink-0';
+            if (activeArchiveTab === 'ctf') {
+                const list = configData.ctfArchive || [];
+                box.innerHTML = list.length ? list.map((c, i) => {
+                    const isLocalAsset = c.link && /\.(png|jpg|jpeg|webp|pdf)($|\?)/i.test(c.link);
+                    const action = c.link
+                        ? (isLocalAsset
+                            ? `<button type="button" onclick="openCertModal('${escapeHtml(c.link)}', '${escapeHtml(c.event)}')" class="${actionCls}">Certificate <i data-lucide="external-link" class="w-3.5 h-3.5"></i></button>`
+                            : `<a href="${escapeHtml(c.link)}" target="_blank" rel="noopener noreferrer" class="${actionCls}">Website <i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>`)
+                        : '';
+                    return `
+                    <div class="group py-4 px-5 border-l-2 border-l-transparent hover:border-l-lime hover:bg-white/[0.025] transition-all flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-4 min-w-0">
+                            <span class="text-xs font-mono text-lime/70 font-bold w-6 shrink-0">${String(i + 1).padStart(2, '0')}</span>
+                            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 min-w-0">
+                                <span class="text-sm sm:text-base font-bold text-white group-hover:text-lime transition-colors truncate">${escapeHtml(c.event)}</span>
+                                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-violet/15 text-violet border border-violet/30">${escapeHtml(c.rank || '')}</span>
+                                <span class="text-xs font-mono text-bluegray">${escapeHtml(c.date || '')}</span>
+                            </div>
+                        </div>
+                        ${action}
+                    </div>`;
+                }).join('') : '<div class="p-6 text-sm text-bluegray">No CTF entries yet.</div>';
+            } else if (activeArchiveTab === 'hof') {
+                const list = configData.hallOfFame || [];
+                box.innerHTML = list.length ? list.map((h, i) => {
+                    const href = h.url || (h.markdownFile ? `#report=${encodeURIComponent(h.markdownFile)}` : '');
+                    const isExt = /^https?:/i.test(href);
+                    const action = href
+                        ? `<a href="${escapeHtml(href)}" ${isExt ? 'target="_blank" rel="noopener noreferrer"' : ''} class="${actionCls}">Open <i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>`
+                        : '';
+                    return `
+                    <div class="group py-4 px-5 border-l-2 border-l-transparent hover:border-l-lime hover:bg-white/[0.025] transition-all flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-4 min-w-0">
+                            <span class="text-xs font-mono text-lime/70 font-bold w-6 shrink-0">${String(i + 1).padStart(2, '0')}</span>
+                            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 min-w-0">
+                                <span class="text-sm sm:text-base font-bold text-white group-hover:text-lime transition-colors truncate">${escapeHtml(h.website || h.program || '')}</span>
+                                <span class="text-xs font-mono text-bluegray">${escapeHtml(h.date || '')}</span>
+                            </div>
+                        </div>
+                        ${action}
+                    </div>`;
+                }).join('') : '<div class="p-6 text-sm text-bluegray">No Hall of Fame entries yet.</div>';
+            } else {
+                const list = configData.cves || [];
+                box.innerHTML = list.length ? list.map((v, i) => {
+                    const href = v.markdownFile ? `#report=${encodeURIComponent(v.markdownFile)}` : (v.url || '');
+                    const isExt = /^https?:/i.test(href);
+                    const action = href
+                        ? `<a href="${escapeHtml(href)}" ${isExt ? 'target="_blank" rel="noopener noreferrer"' : ''} class="${actionCls}">Advisory <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></a>`
+                        : '';
+                    return `
+                    <div class="group py-4 px-5 border-l-2 border-l-transparent hover:border-l-lime hover:bg-white/[0.025] transition-all flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-4 min-w-0">
+                            <span class="text-xs font-mono text-lime/70 font-bold w-6 shrink-0">${String(i + 1).padStart(2, '0')}</span>
+                            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 min-w-0">
+                                <span class="text-xs font-mono text-lime font-bold shrink-0">${escapeHtml(v.id)}</span>
+                                <span class="text-sm sm:text-base font-bold text-white group-hover:text-lime transition-colors truncate">${escapeHtml(v.target)}</span>
+                                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-violet/15 text-violet border border-violet/30">${escapeHtml(v.severity || '')}</span>
+                            </div>
+                        </div>
+                        ${action}
+                    </div>`;
+                }).join('') : '<div class="p-6 text-sm text-bluegray">No CVE entries yet.</div>';
+            }
+            lucide.createIcons();
+        }
+
+        let certZoom = 1;
+        function applyCertZoom(next) {
+            certZoom = Math.max(0.5, Math.min(3, next));
+            const img = document.getElementById('cert-modal-img');
+            const lbl = document.getElementById('cert-zoom-reset');
+            if (img) {
+                img.style.transform = `scale(${certZoom})`;
+                img.style.transformOrigin = 'top center';
+                img.style.cursor = certZoom > 1 ? 'zoom-out' : 'zoom-in';
+            }
+            if (lbl) lbl.textContent = `${Math.round(certZoom * 100)}%`;
+        }
+
+        function openCertModal(url, title = 'Credential') {
+            const modal = document.getElementById('cert-modal');
+            const body = document.getElementById('cert-modal-body');
+            const titleEl = document.getElementById('cert-modal-title');
+            const extLink = document.getElementById('cert-modal-ext');
+            const zoomCtrl = document.getElementById('cert-zoom-controls');
+            if (!modal || !body) { window.open(url, '_blank', 'noopener,noreferrer'); return; }
+
+            titleEl.textContent = title;
+            extLink.href = url;
+            certZoom = 1;
+            const isPdf = /\.pdf($|\?)/i.test(url);
+            if (isPdf) {
+                body.onwheel = null;
+                zoomCtrl.classList.add('hidden');
+                zoomCtrl.classList.remove('flex');
+                body.innerHTML = `<iframe src="${escapeHtml(url)}" title="${escapeHtml(title)}" class="w-full h-[68dvh] rounded-lg border border-charcoal bg-white"></iframe>`;
+            } else {
+                zoomCtrl.classList.remove('hidden');
+                zoomCtrl.classList.add('flex');
+                body.innerHTML = `<img id="cert-modal-img" src="${escapeHtml(url)}" alt="${escapeHtml(title)}" class="max-h-[70dvh] w-auto max-w-full object-contain rounded-lg border border-charcoal/70 shadow-lg transition-transform duration-150 cursor-zoom-in" />`;
+                const img = document.getElementById('cert-modal-img');
+                img.addEventListener('click', () => applyCertZoom(certZoom > 1 ? 1 : 1.8));
+                body.onwheel = (e) => {
+                    e.preventDefault();
+                    applyCertZoom(certZoom + (e.deltaY < 0 ? 0.2 : -0.2));
+                };
+                applyCertZoom(1);
+            }
+            if (!modal.open) modal.showModal();
+            lucide.createIcons();
+        }
+
+        document.getElementById('cert-zoom-in')?.addEventListener('click', () => applyCertZoom(certZoom + 0.25));
+        document.getElementById('cert-zoom-out')?.addEventListener('click', () => applyCertZoom(certZoom - 0.25));
+        document.getElementById('cert-zoom-reset')?.addEventListener('click', () => applyCertZoom(1));
+
+        document.getElementById('cert-modal-close')?.addEventListener('click', () => document.getElementById('cert-modal')?.close());
+        document.getElementById('cert-modal')?.addEventListener('click', e => {
+            if (e.target.id === 'cert-modal') e.target.close();
+        });
+
+        function copyEmail(addr, btn) {
+            navigator.clipboard?.writeText(addr).catch(() => {});
+            const prev = btn.textContent;
+            btn.textContent = 'Copied!';
+            setTimeout(() => btn.textContent = prev, 1500);
+        }
+
+        function setActiveNav(targetId) {
+            document.querySelectorAll('.nav-link, .mobile-nav-btn').forEach(link => {
+                link.classList.remove('text-lime');
+                link.classList.add('text-bluegray');
+                if (link.getAttribute('href') === `#${targetId}` || link.dataset.target === targetId) {
+                    link.classList.remove('text-bluegray');
+                    link.classList.add('text-lime');
+                }
+            });
+        }
+
+        function openIsolatedView(type) {
+            document.getElementById('main-scroll-view').style.display = 'none';
+            const iso = document.getElementById('isolated-container');
+            if (type !== 'none') iso.classList.add('active');
+            setActiveNav(type === 'writeups' ? 'writeups' : '');
+            window.scrollTo({ top: 0 });
+            const content = document.getElementById('isolated-content');
+
+            if (type === 'projects') {
+                content.innerHTML = `
+                    <div class="flex items-center gap-3 mb-8"><i data-lucide="cpu" class="text-lime w-8 h-8"></i><h2 class="text-3xl font-bold text-white">Security Tools & Projects</h2></div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        ${(configData.projects || []).map(p => `
+                            <div class="glass-card p-6 rounded-xl border border-charcoal hover:border-violet transition-colors shadow-lg">
+                                <span class="text-violet text-xs font-bold uppercase tracking-wider mb-2 block">${escapeHtml(p.type)}</span>
+                                <h3 class="text-2xl font-bold text-white mb-3">${escapeHtml(p.title)}</h3>
+                                <p class="text-bluegray mb-5 text-sm leading-relaxed">${escapeHtml(p.description || 'Details coming soon.')}</p>
+                                <div class="flex flex-wrap gap-2 mb-6">${(p.tech || []).map(t => `<span class="text-[10px] font-mono px-2 py-1 bg-obsidian border border-outerspace rounded text-lightgray">${escapeHtml(t)}</span>`).join('')}</div>
+                                <div class="flex gap-4">
+                                    ${p.markdownFile ? `<a href="#report=${encodeURIComponent(p.markdownFile)}" class="text-sm font-mono text-lime flex items-center gap-1 hover:underline"><i data-lucide="book-open" class="w-4 h-4"></i> Read Details</a>` : ''}
+                                    ${p.github ? `<a href="${escapeHtml(p.github)}" target="_blank" rel="noopener noreferrer" class="text-sm font-mono text-white flex items-center gap-1 hover:text-violet">Source</a>` : '<span class="text-xs font-mono text-outerspace">In development</span>'}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>`;
+                lucide.createIcons();
+            } else if (type === 'writeups') {
+                const platforms = ['All', ...new Set((configData.writeups || []).map(w => w.platform || 'Blog'))];
+                let selectedPlat = 'All';
+                content.innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                        <div class="flex items-center gap-3"><i data-lucide="book-open" class="text-lime w-8 h-8"></i><h2 class="text-3xl font-bold text-white">Research & Writeups</h2></div>
+                        <input id="blog-filter" type="search" placeholder="Search writeups..." class="px-4 py-2 rounded-lg bg-obsidian border border-outerspace text-sm text-white focus:outline-none focus:border-lime w-full sm:w-64" />
+                    </div>
+                    <div id="blog-plat-pills" class="flex flex-wrap gap-2 mb-6">
+                        ${platforms.map(p => `<button type="button" data-plat="${escapeHtml(p)}" class="blog-plat-btn px-3 py-1 rounded-full font-mono text-xs border transition-colors ${p === 'All' ? 'border-lime bg-lime/15 text-lime' : 'border-outerspace text-bluegray hover:text-white'}">${escapeHtml(p)}</button>`).join('')}
+                    </div>
+                    <div id="writeups-list" class="space-y-5"></div>`;
+                const renderWriteups = (q = '') => {
+                    const list = (configData.writeups || []).filter(w =>
+                        (selectedPlat === 'All' || (w.platform || 'Blog') === selectedPlat) &&
+                        (!q || `${w.title} ${w.summary || ''} ${w.platform || ''}`.toLowerCase().includes(q.toLowerCase()))
+                    );
+                    document.getElementById('writeups-list').innerHTML = list.length ? list.map(w => `
+                        <a href="#report=${encodeURIComponent(w.markdownFile)}" class="block w-full text-left glass-card p-6 rounded-xl border border-charcoal hover:border-lime transition-all shadow-lg group">
+                            <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-2 mb-2">
+                                <h3 class="text-xl font-bold text-white group-hover:text-lime transition-all">${escapeHtml(w.title)}</h3>
+                                <span class="text-xs font-mono text-violet whitespace-nowrap">${escapeHtml(w.date)}</span>
+                            </div>
+                            <span class="text-[10px] font-bold text-bluegray uppercase tracking-widest mb-3 block">${escapeHtml(w.platform)}</span>
+                            <p class="text-lightgray text-sm leading-relaxed mb-4">${escapeHtml(w.summary)}</p>
+                            <span class="text-lime text-xs font-mono inline-flex items-center gap-1">cat report.md <i data-lucide="corner-down-right" class="w-3 h-3"></i></span>
+                        </a>
+                    `).join('') : '<div class="glass-card p-6 rounded-xl text-bluegray text-sm">No matching writeups found.</div>';
+                    lucide.createIcons();
+                };
+                renderWriteups();
+                document.getElementById('blog-filter').addEventListener('input', e => renderWriteups(e.target.value));
+                document.querySelectorAll('.blog-plat-btn').forEach(btn => btn.addEventListener('click', () => {
+                    selectedPlat = btn.dataset.plat;
+                    document.querySelectorAll('.blog-plat-btn').forEach(b => {
+                        const on = b.dataset.plat === selectedPlat;
+                        b.className = `blog-plat-btn px-3 py-1 rounded-full font-mono text-xs border transition-colors ${on ? 'border-lime bg-lime/15 text-lime' : 'border-outerspace text-bluegray hover:text-white'}`;
+                    });
+                    renderWriteups(document.getElementById('blog-filter').value);
+                }));
+            }
+        }
+
+        function closeIsolatedViews() {
+            document.getElementById('isolated-container').classList.remove('active');
+            document.getElementById('main-scroll-view').style.display = 'block';
+        }
+
+        async function loadMarkdown(filePath) {
+            const reader = document.getElementById('markdown-reader');
+            const content = document.getElementById('markdown-content');
+            const progress = document.getElementById('reader-progress');
+            if (progress) progress.style.width = '0%';
+            content.innerHTML = `<div class="text-center text-lime animate-pulse font-mono">Fetching data...</div>`;
+            reader.classList.add('active');
+            const copyBtn = document.getElementById('copy-report-link');
+            copyBtn.onclick = () => {
+                navigator.clipboard?.writeText(window.location.href).catch(() => {});
+                const prev = copyBtn.innerHTML;
+                copyBtn.textContent = 'Copied!';
+                setTimeout(() => { copyBtn.innerHTML = prev; }, 1500);
+            };
+            reader.addEventListener('scroll', () => {
+                const max = reader.scrollHeight - reader.clientHeight;
+                if (progress) progress.style.width = (max > 0 ? Math.min(100, (reader.scrollTop / max) * 100) : 0) + '%';
+            }, { passive: true });
+            try {
+                const response = await fetch(filePath);
+                if (!response.ok) throw new Error();
+                const text = (await response.text()).trim();
+                content.innerHTML = text ? sanitizeHtml(marked.parse(text)) : '<p class="text-bluegray font-mono">Documentation coming soon.</p>';
+                content.querySelectorAll('pre').forEach(pre => {
+                    pre.classList.add('relative', 'group');
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.textContent = 'Copy';
+                    btn.className = 'absolute top-2 right-2 px-2 py-1 rounded text-[10px] font-mono bg-obsidian/90 border border-outerspace text-lightgray hover:border-lime hover:text-lime opacity-80 group-hover:opacity-100 transition-opacity';
+                    btn.onclick = () => {
+                        navigator.clipboard?.writeText(pre.querySelector('code')?.textContent || pre.textContent).catch(() => {});
+                        btn.textContent = 'Copied!';
+                        setTimeout(() => { btn.textContent = 'Copy'; }, 1400);
+                    };
+                    pre.appendChild(btn);
+                });
+            } catch {
+                content.innerHTML = `<h2 class="text-red-500">Error</h2><p>Could not fetch <code>${escapeHtml(filePath)}</code>.</p>`;
+            }
+        }
+
+        function closeReader() {
+            document.getElementById('markdown-reader').classList.remove('active');
+        }
+
+        function setupScrollObservers() {
+            const sections = [...document.querySelectorAll('main section')];
+            const updateNavSpy = () => {
+                if (document.getElementById('main-scroll-view').style.display === 'none') return;
+                const vh = window.innerHeight || 800;
+                const center = vh * 0.45;
+                let current = sections[0]?.id || 'main';
+                let bestDist = Infinity;
+
+                for (const sec of sections) {
+                    const rect = sec.getBoundingClientRect();
+                    if (rect.top <= 180) current = sec.id;
+                    const secCenter = rect.top + Math.min(rect.height, vh * 0.6) * 0.5;
+                    const dist = Math.abs(secCenter - center);
+                    if (dist < bestDist) { bestDist = dist; }
+                }
+                if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+                    current = sections[sections.length - 1]?.id || current;
+                }
+                setActiveNav(current);
+
+                // Focus-scale the section closest to viewport center, recede sections above/below
+                let focusSec = sections[0];
+                let minCenterDist = Infinity;
+                for (const sec of sections) {
+                    const rect = sec.getBoundingClientRect();
+                    const secMid = (Math.max(0, rect.top) + Math.min(vh, rect.bottom)) / 2;
+                    const visible = rect.bottom > 80 && rect.top < vh - 80;
+                    const d = visible ? Math.abs(secMid - vh * 0.48) : Infinity;
+                    if (d < minCenterDist) { minCenterDist = d; focusSec = sec; }
+                }
+                sections.forEach(sec => {
+                    const isFocus = sec === focusSec;
+                    sec.classList.toggle('sec-focused', isFocus);
+                    sec.classList.toggle('sec-receded', !isFocus);
+                });
+            };
+            window.addEventListener('scroll', updateNavSpy, { passive: true });
+            updateNavSpy();
+
+            let lastScrollY = window.scrollY;
+            window.addEventListener('scroll', () => {
+                const nav = document.getElementById('mobile-bottom-nav');
+                if (window.scrollY > lastScrollY && window.scrollY > 60) nav.style.transform = 'translateY(150%)';
+                else nav.style.transform = 'translateY(0)';
+                const fab = document.getElementById('scrollTopBtn');
+                if (window.scrollY > 300) fab.classList.remove('hidden-fab');
+                else fab.classList.add('hidden-fab');
+                lastScrollY = window.scrollY;
+            }, { passive: true });
+        }
+
+        let twIdx = 0, tcIdx = 0, isDel = false;
+        function typeWriter() {
+            if (!configData?.heroTypingWords?.length) return;
+            const word = configData.heroTypingWords[twIdx];
+            const el = document.getElementById('typewriter-text');
+            if (isDel) tcIdx--; else tcIdx++;
+            el.textContent = word.substring(0, tcIdx);
+            let speed = 100 - Math.random() * 50;
+            if (isDel) speed /= 2;
+            if (!isDel && tcIdx === word.length) { speed = 2000; isDel = true; }
+            else if (isDel && tcIdx === 0) { isDel = false; twIdx = (twIdx + 1) % configData.heroTypingWords.length; speed = 500; }
+            setTimeout(typeWriter, speed);
+        }
+
+        function initSplitNameSparks() {
+            const wrap = document.getElementById('hero-name-wrap');
+            const heading = document.getElementById('hero-name');
+            if (!wrap || !heading) return;
+
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const personas = ['Ali Abbas Haidar', 'Raqin Al-Asraar'];
+            let idx = 0;
+
+            function dropRedSparks(count = 7) {
+                if (reduce) return;
+                const w = heading.offsetWidth || 300;
+                const h = heading.offsetHeight || 56;
+                for (let i = 0; i < count; i++) {
+                    setTimeout(() => {
+                        const spark = document.createElement('span');
+                        spark.className = 'red-spark';
+                        const x = Math.random() * w * 0.92 + w * 0.04;
+                        const y = h * (0.45 + Math.random() * 0.45);
+                        spark.style.left = `${x}px`;
+                        spark.style.top = `${y}px`;
+                        spark.style.setProperty('--dx', `${(Math.random() - 0.5) * 28}px`);
+                        spark.style.setProperty('--dy', `${48 + Math.random() * 44}px`);
+                        spark.style.setProperty('--dur', `${0.75 + Math.random() * 0.65}s`);
+                        wrap.appendChild(spark);
+                        setTimeout(() => spark.remove(), 1450);
+                    }, i * 55);
+                }
+            }
+
+            function switchPersona() {
+                idx = (idx + 1) % personas.length;
+                if (!reduce) {
+                    heading.classList.remove('name-glitch');
+                    void heading.offsetWidth;
+                    heading.classList.add('name-glitch');
+                }
+                heading.textContent = personas[idx];
+                heading.style.color = idx === 1 ? '#f87171' : '#ffffff';
+                dropRedSparks(idx === 1 ? 8 : 5);
+            }
+
+            // Initial spark drop on load, then switch Ali <-> Raqin
+            dropRedSparks(9);
+            setTimeout(() => {
+                switchPersona();
+                setInterval(switchPersona, 4200);
+            }, 1200);
+        }
+
+    </script>
+    <script type="module">
+        import { initPreloader } from './js/preloader.js?v=2';
+        import { initThreatGlobe } from './js/threat-globe.js?v=3';
+        import { runSeoEngine } from './js/seo-engine.js?v=1';
+        initPreloader();
+        runSeoEngine('home');
+        const bootGlobe = async () => {
+            try {
+                const r = await fetch('config/config.txt', { cache: 'no-store' });
+                const raw = await r.text();
+                const clean = raw.replace(/"(?:\\.|[^"\\])*"|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, m => (m.startsWith('"') ? m : '')).replace(/,\s*([}\]])/g, '$1');
+                if (JSON.parse(clean)?.features?.threatGlobe === false) return;
+            } catch {}
+            initThreatGlobe();
+        };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootGlobe);
+        else bootGlobe();
+    </script>
+</body>
+</html>

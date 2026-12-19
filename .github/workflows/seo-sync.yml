@@ -1,0 +1,138 @@
+name: Update SEO Files
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'writeups/**'
+      - 'projects/**'
+      - 'config/blog-config.txt'
+      - 'config/projects-config.txt'
+      - 'config/config.txt'
+
+permissions:
+  contents: write
+
+jobs:
+  seo-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Regenerate sitemap.xml, feed.xml, and llms.txt
+        env:
+          SITE_BASE_URL: https://raqinalasraar.com
+        run: |
+          node << 'EOF'
+          const fs = require('fs');
+
+          const BASE_URL = (process.env.SITE_BASE_URL || 'https://raqinalasraar.github.io/portfolio').replace(/\/+$/, '');
+          const nowIso = new Date().toISOString().slice(0, 10);
+
+          function parseCommentConfig(path) {
+            const raw = fs.readFileSync(path, 'utf8');
+            const stripped = raw.replace(/"(?:\\.|[^"\\])*"|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, (m) =>
+              m.startsWith('"') ? m : ''
+            );
+            const clean = stripped.replace(/,\s*([}\]])/g, '$1');
+            return JSON.parse(clean);
+          }
+
+          function escXml(str) {
+            return String(str ?? '')
+              .replace(/&/g, '&amp;')
+              .replace(/</g, '&lt;')
+              .replace(/>/g, '&gt;')
+              .replace(/"/g, '&quot;')
+              .replace(/'/g, '&apos;');
+          }
+
+          const blogCfg = parseCommentConfig('config/blog-config.txt');
+          const projCfg = parseCommentConfig('config/projects-config.txt');
+          const posts = blogCfg.posts || [];
+          const projects = projCfg.projects || [];
+
+          // 1. sitemap.xml
+          const urls = [
+            [`${BASE_URL}/`, nowIso, 'weekly', '1.0'],
+            [`${BASE_URL}/blog.html`, nowIso, 'weekly', '0.9'],
+            [`${BASE_URL}/projects.html`, nowIso, 'monthly', '0.8'],
+          ];
+          for (const p of posts) {
+            const mf = p.markdownFile || '';
+            if (mf) {
+              const dt = p.date || nowIso;
+              urls.push([`${BASE_URL}/post.html?file=${encodeURIComponent(mf)}`, dt, 'monthly', '0.85']);
+              urls.push([`${BASE_URL}/${mf}`, dt, 'monthly', '0.7']);
+            }
+          }
+          for (const pr of projects) {
+            const mf = pr.markdownFile || '';
+            if (mf && fs.existsSync(mf)) {
+              urls.push([`${BASE_URL}/post.html?file=${encodeURIComponent(mf)}&type=project`, nowIso, 'monthly', '0.7']);
+            }
+          }
+
+          const sitemapBody = urls
+            .map(([loc, lm, cf, pr]) =>
+              `  <url>\n    <loc>${escXml(loc)}</loc>\n    <lastmod>${escXml(lm)}</lastmod>\n    <changefreq>${escXml(cf)}</changefreq>\n    <priority>${escXml(pr)}</priority>\n  </url>`
+            )
+            .join('\n');
+          fs.writeFileSync(
+            'sitemap.xml',
+            `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapBody}\n</urlset>\n`
+          );
+
+          // 2. feed.xml (RSS 2.0)
+          const rssItems = posts.map((p) => {
+            const mf = p.markdownFile || '';
+            const link = `${BASE_URL}/post.html?file=${encodeURIComponent(mf)}`;
+            return (
+              `    <item>\n` +
+              `      <title>${escXml(p.title || 'Writeup')}</title>\n` +
+              `      <link>${escXml(link)}</link>\n` +
+              `      <guid>${escXml(link)}</guid>\n` +
+              `      <pubDate>${escXml(p.date || nowIso)}</pubDate>\n` +
+              `      <description>${escXml(p.summary || '')}</description>\n` +
+              `    </item>`
+            );
+          }).join('\n');
+          fs.writeFileSync(
+            'feed.xml',
+            `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n  <channel>\n` +
+            `    <title>Ali Abbas Haidar (Raqin Al-Asraar) — Security Blog</title>\n` +
+            `    <link>${escXml(BASE_URL)}/blog.html</link>\n` +
+            `    <description>${escXml(blogCfg.blogSubtitle || 'Cybersecurity research and writeups.')}</description>\n` +
+            `${rssItems}\n  </channel>\n</rss>\n`
+          );
+
+          // 3. llms.txt (AI Search & Bot Directory)
+          const llmsLines = [
+            '# Ali Abbas Haidar (Raqin Al-Asraar) — Cybersecurity Researcher & Bug Hunter',
+            '',
+            '> Official portfolio, security archives, projects, and vulnerability research writeups.',
+            '',
+            '## Core Pages',
+            `- [Portfolio Home](${BASE_URL}/index.html): Profile, experience, certifications, CTF/CVE archives, and skills.`,
+            `- [Security Blog](${BASE_URL}/blog.html): Searchable index of vulnerability writeups and advisories.`,
+            `- [Projects & Tooling](${BASE_URL}/projects.html): Security automation and engineering tools.`,
+            '',
+            '## Writeups & Advisories (Raw Markdown + Reader Links)',
+            ...posts.map((p) => {
+              const mf = p.markdownFile || '';
+              return `- [${p.title || mf}](${BASE_URL}/post.html?file=${encodeURIComponent(mf)}) ([Raw Markdown](${BASE_URL}/${mf})): ${p.summary || ''}`;
+            }),
+            '',
+          ];
+          fs.writeFileSync('llms.txt', llmsLines.join('\n'));
+          console.log(`Generated sitemap.xml (${urls.length} URLs), feed.xml (${posts.length} items), llms.txt`);
+          EOF
+      - name: Commit updated SEO files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add sitemap.xml feed.xml llms.txt
+          git diff --staged --quiet || git commit -m "chore(seo): sync sitemap, feed, and llms.txt"
+          git push

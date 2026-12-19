@@ -1,0 +1,40 @@
+// ============================================================================
+// Dedicated Blog Configuration (blog-config.txt)
+// Supports // single-line and /* multi-line */ comments + trailing commas
+// ============================================================================
+{
+    "blogTitle": "Research & Writeups",
+    "blogSubtitle": "Research notes, technical writeups, and practical security engineering.",
+    "author": {
+        "name": "Ali Abbas Haidar",
+        "handle": "Raqin Al-Asraar",
+        "role": "Cybersecurity Researcher & Bug Hunter",
+        "bio": "Methodical manual hunter focused on web/API logic flaws, parser differentials, and responsible disclosure."
+    },
+    "postsPerPage": 6,
+    "showThumbnails": true, // Set false to hide all blog card thumbnails globally
+    "posts": [
+        {
+            "title": "How I Hacked a Website to Get Unlimited Credits",
+            "date": "2026-08-09",
+            "category": "Bug Bounty",
+            "platform": "My Blog",
+            "featured": true,
+            "thumbnail": "https://i.pinimg.com/736x/cc/45/1d/cc451df4f04ae2c39684deca360120e9.jpg", // Pinterest thumbnail
+            "tags": ["race-condition", "business-logic", "burp-suite", "vdp"],
+            "summary": "A walkthrough of how I discovered a race condition in a referral system that allowed manipulating credit balances — my first writeup.",
+            "markdownFile": "writeups/How-I-Hacked-A-Website-To-Get-Unlimited-Credits.md"
+        },
+        {
+            "title": "Stored XSS via Markdown javascript: Links in axeloz/filesharing",
+            "date": "2026-08-18",
+            "category": "AppSec Research",
+            "platform": "Advisory",
+            "featured": false,
+            "thumbnail": "", // Add image or .gif path here
+            "tags": ["xss", "cwe-79", "markdown", "sanitization"],
+            "summary": "Root-cause analysis of a Stored Cross-Site Scripting vulnerability in axeloz/filesharing (< 2.14.3) where Markdown links bypassed HTML tag stripping.",
+            "markdownFile": "writeups/Stored-XSS-via-Markdown.md"
+        }
+    ]
+}

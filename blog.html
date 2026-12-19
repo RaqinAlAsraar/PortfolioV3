@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research &amp; Writeups — Raqin Al-Asraar</title>
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C6FF33' stroke-width='2'><path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/></svg>">
+    <link rel="alternate" type="application/rss+xml" title="Raqin Al-Asraar Blog RSS" href="feed.xml">
+    <meta name="description" content="Cybersecurity writeups, bug bounty case studies, and AppSec research by Ali Abbas Haidar (Raqin Al-Asraar).">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#151315">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: 'rgb(var(--c-obsidian) / <alpha-value>)',
+                        charcoal: 'rgb(var(--c-charcoal) / <alpha-value>)',
+                        bluegray: 'rgb(var(--c-muted) / <alpha-value>)',
+                        lightgray: 'rgb(var(--c-text) / <alpha-value>)',
+                        outerspace: 'rgb(var(--c-outer) / <alpha-value>)',
+                        lime: 'rgb(var(--c-accent) / <alpha-value>)',
+                        violet: 'rgb(var(--c-secondary) / <alpha-value>)',
+                    },
+                    fontFamily: {
+                        sans: ['"IBM Plex Sans"', 'sans-serif'],
+                        display: ['"Chakra Petch"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root, [data-theme="cyber"] {
+            --c-obsidian: 21 19 21; --c-charcoal: 54 55 61; --c-muted: 126 136 148;
+            --c-text: 178 184 194; --c-outer: 85 93 103; --c-accent: 198 255 51; --c-secondary: 125 57 235;
+        }
+        [data-theme="blood"] {
+            --c-obsidian: 0 0 0; --c-charcoal: 42 10 16; --c-muted: 168 152 156;
+            --c-text: 240 236 238; --c-outer: 110 24 38; --c-accent: 255 51 75; --c-secondary: 225 29 72;
+        }
+        body { background-color: rgb(var(--c-obsidian)); color: rgb(var(--c-text)); overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Chakra Petch', sans-serif; }
+        .bg-grid {
+            background-size: 30px 30px;
+            background-image: linear-gradient(to right, rgb(var(--c-muted) / 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgb(var(--c-muted) / 0.05) 1px, transparent 1px);
+        }
+        .glass-card { background: rgba(26, 25, 30, 0.88); border: 1px solid rgb(var(--c-muted) / 0.16); }
+        [data-theme="blood"] .glass-card { background: rgba(4, 1, 2, 0.94); border-color: rgba(255, 51, 75, 0.25); }
+        [data-theme="blood"] .bg-lime.text-obsidian { color: #ffffff !important; }
+
+        /* New Tactical Dossier Card */
+        .dossier-card {
+            position: relative;
+            background: rgb(var(--c-obsidian) / 0.96);
+            border: 1px solid rgb(var(--c-charcoal) / 0.95);
+            border-top: 2px solid rgb(var(--c-secondary) / 0.7);
+            border-radius: 6px;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+        .dossier-card::before, .dossier-card::after {
+            content: ''; position: absolute; width: 10px; height: 10px;
+            border-color: rgb(var(--c-accent) / 0); transition: border-color 0.22s ease; pointer-events: none;
+        }
+        .dossier-card::before { bottom: -1px; left: -1px; border-bottom: 2px solid; border-left: 2px solid; }
+        .dossier-card::after { bottom: -1px; right: -1px; border-bottom: 2px solid; border-right: 2px solid; }
+        .dossier-card:hover {
+            transform: translateY(-3px);
+            border-color: rgb(var(--c-accent) / 0.45);
+            border-top-color: rgb(var(--c-accent));
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+        }
+        .dossier-card:hover::before, .dossier-card:hover::after {
+            border-color: rgb(var(--c-accent) / 0.85);
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-lightgray font-sans antialiased min-h-[100dvh] flex flex-col">
+    <div class="fixed inset-0 bg-grid z-[-1] pointer-events-none"></div>
+
+    <!-- TOP NAV -->
+    <nav class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-charcoal/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center gap-2 shrink-0 whitespace-nowrap">
+                <svg class="w-5 h-5 text-lime shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9.5 10l2.5 2-2.5 2M13 14h2"/></svg>
+                <span class="text-white font-display font-bold text-base sm:text-lg tracking-tight">Raqin<span class="text-violet">.</span>Al-Asraar</span>
+            </a>
+            <div class="flex items-center gap-4 sm:gap-5 text-xs sm:text-sm font-mono shrink-0">
+                <a href="index.html" class="text-bluegray hover:text-white transition-colors">Home</a>
+                <a href="blog.html" class="text-lime font-semibold">Blog</a>
+                <a href="projects.html" class="text-bluegray hover:text-white transition-colors">Projects</a>
+                <a href="index.html#archives" class="hidden sm:inline text-bluegray hover:text-white transition-colors">Archives</a>
+                <a href="index.html#contact" class="hidden sm:inline text-bluegray hover:text-white transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <!-- Blog Hero -->
+        <header class="pb-8 mb-8 border-b border-charcoal/80 border-l-4 border-l-lime pl-5 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+                <span class="text-xs font-mono text-lime uppercase tracking-widest block mb-1">Security Journal</span>
+                <h1 id="blog-title" class="text-4xl sm:text-5xl font-bold text-white tracking-tight">Research &amp; Writeups</h1>
+                <p id="blog-subtitle" class="text-lightgray text-base sm:text-lg mt-2 max-w-2xl"></p>
+            </div>
+            <div class="grid grid-cols-3 gap-5 font-mono text-center glass-card px-5 py-3 rounded-xl shrink-0">
+                <div><div id="stat-posts" class="text-xl font-bold text-white">0</div><div class="text-[10px] text-bluegray uppercase">Articles</div></div>
+                <div><div id="stat-tags" class="text-xl font-bold text-lime">0</div><div class="text-[10px] text-bluegray uppercase">Topics</div></div>
+                <div><div id="stat-mins" class="text-xl font-bold text-white">0</div><div class="text-[10px] text-bluegray uppercase">Min Read</div></div>
+            </div>
+        </header>
+
+        <!-- Featured Lead Article -->
+        <section id="featured-wrap" class="mb-10"></section>
+
+        <!-- Main Layout: Posts + Sidebar -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-8">
+                <!-- Toolbar -->
+                <div class="flex flex-col sm:flex-row gap-3 mb-5">
+                    <div class="relative flex-1">
+                        <i data-lucide="search" class="w-4 h-4 text-bluegray absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input id="search-input" type="search" placeholder="Search articles, tags, or topics..." class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-obsidian border border-outerspace/70 text-sm text-white focus:outline-none focus:border-lime" />
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <select id="sort-select" class="px-3 py-2.5 rounded-lg bg-obsidian border border-outerspace/70 text-xs font-mono text-lightgray focus:outline-none focus:border-lime">
+                            <option value="newest">Newest first</option>
+                            <option value="oldest">Oldest first</option>
+                            <option value="title">Title A–Z</option>
+                        </select>
+                        <div class="inline-flex p-1 rounded-lg bg-obsidian border border-outerspace/70">
+                            <button type="button" id="view-grid" title="Grid View" class="p-1.5 rounded bg-charcoal text-lime"><i data-lucide="layout-grid" class="w-4 h-4"></i></button>
+                            <button type="button" id="view-list" title="List View" class="p-1.5 rounded text-bluegray hover:text-white"><i data-lucide="list" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div id="category-pills" class="flex flex-wrap gap-2 mb-6"></div>
+
+                <!-- Active Tag Banner -->
+                <div id="active-tag-banner" class="hidden mb-5 px-3.5 py-2 rounded-lg bg-lime/10 border border-lime/30 flex items-center justify-between text-xs font-mono">
+                    <span>Filtering by tag: <strong id="active-tag-name" class="text-lime"></strong></span>
+                    <button type="button" id="clear-tag-btn" class="text-white hover:text-lime">Clear ×</button>
+                </div>
+
+                <!-- Posts Container -->
+                <div id="posts-container" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
+
+                <!-- Pagination -->
+                <div id="pagination-wrap" class="mt-8 flex items-center justify-center gap-2"></div>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="lg:col-span-4 space-y-6">
+                <!-- Topics / Tags Cloud -->
+                <div class="glass-card p-6 rounded-xl">
+                    <h3 class="text-sm font-mono uppercase tracking-wider text-white mb-4 flex items-center gap-2"><i data-lucide="tags" class="w-4 h-4 text-violet"></i> Topics</h3>
+                    <div id="tags-cloud" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Quick Navigation -->
+                <div class="glass-card p-6 rounded-xl">
+                    <h3 class="text-sm font-mono uppercase tracking-wider text-white mb-3">Explore More</h3>
+                    <div class="space-y-2.5 text-sm font-mono">
+                        <a href="projects.html" class="flex items-center justify-between text-lightgray hover:text-lime transition-colors"><span>Security Projects</span><i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                        <a href="index.html#archives" class="flex items-center justify-between text-lightgray hover:text-lime transition-colors"><span>CVE &amp; CTF Archives</span><i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                        <a href="index.html#contact" class="flex items-center justify-between text-lightgray hover:text-lime transition-colors"><span>Contact / Disclosure</span><i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="border-t border-charcoal/80 py-8 text-center text-xs font-mono text-bluegray">
+        Ali Abbas Haidar · Raqin Al-Asraar
+    </footer>
+
+    <script type="module">
+        import { escapeHtml, estimatePostReadTime, fetchCommentConfig, formatDate, syncThemeFromMainConfig } from './js/site-common.js';
+        import { runSeoEngine } from './js/seo-engine.js';
+        import { initPreloader } from './js/preloader.js?v=2';
+        initPreloader();
+
+        let allPosts = [];
+        let activeCategory = 'All';
+        let activeTag = '';
+        let query = '';
+        let sortMode = 'newest';
+        let viewMode = 'grid';
+        let currentPage = 1;
+        let perPage = 6;
+        let showThumbnails = true;
+
+        const postHref = (file) => `post.html?file=${encodeURIComponent(file)}`;
+
+        function renderFeatured(posts) {
+            const wrap = document.getElementById('featured-wrap');
+            if (query || activeCategory !== 'All' || activeTag || !posts.length) {
+                wrap.innerHTML = '';
+                return;
+            }
+            const feat = posts.find(p => p.featured) || posts[0];
+            const fit = feat.thumbnailFit === 'contain' ? 'object-contain' : 'object-cover';
+            const thumbHtml = (showThumbnails && feat.thumbnail) ? `
+                <div class="lg:col-span-5 overflow-hidden rounded-xl border border-charcoal bg-obsidian aspect-video">
+                    <img src="${escapeHtml(feat.thumbnail)}" alt="${escapeHtml(feat.title)}" class="w-full h-full ${fit} group-hover:scale-[1.03] transition-transform duration-300" loading="lazy" onerror="this.parentElement.style.display='none'" />
+                </div>` : '';
+            wrap.innerHTML = `
+                <a href="${postHref(feat.markdownFile)}" class="block dossier-card overflow-hidden group">
+                    <div class="px-5 py-2.5 border-b border-charcoal/80 bg-charcoal/20 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+                        <span class="text-lime font-bold tracking-wider">FEATURED // BRIEF</span>
+                        <span class="text-bluegray">${escapeHtml(formatDate(feat.date))} · ${escapeHtml(feat.readInfo.label)}</span>
+                    </div>
+                    <div class="p-5 sm:p-7 grid grid-cols-1 ${feat.thumbnail ? 'lg:grid-cols-12 gap-6 items-center' : ''}">
+                        ${thumbHtml}
+                        <div class="${feat.thumbnail ? 'lg:col-span-7' : ''}">
+                            <div class="mb-3">
+                                <span class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-violet/15 text-violet border border-violet/30">${escapeHtml(feat.category || feat.platform || 'Article')}</span>
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-white group-hover:text-lime transition-colors mb-3">${escapeHtml(feat.title)}</h2>
+                            <p class="text-lightgray text-sm sm:text-base max-w-3xl mb-5 leading-relaxed">${escapeHtml(feat.summary || '')}</p>
+                            <div class="flex flex-wrap items-center justify-between gap-4">
+                                <div class="flex flex-wrap gap-1.5">${(feat.tags || []).map(t => `<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-charcoal/40 border border-charcoal text-lightgray">#${escapeHtml(t)}</span>`).join('')}</div>
+                                <span class="text-xs font-mono font-semibold text-lime inline-flex items-center gap-1.5">Read Full Article <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </a>`;
+        }
+
+        function renderPosts() {
+            const q = query.trim().toLowerCase();
+            const filtered = allPosts.filter(p => {
+                const catMatch = activeCategory === 'All' || (p.category || p.platform || 'General') === activeCategory;
+                const tagMatch = !activeTag || (p.tags || []).includes(activeTag);
+                const hay = `${p.title} ${p.summary || ''} ${p.category || ''} ${(p.tags || []).join(' ')}`.toLowerCase();
+                return catMatch && tagMatch && (!q || hay.includes(q));
+            }).sort((a, b) => {
+                if (sortMode === 'oldest') return String(a.date).localeCompare(String(b.date));
+                if (sortMode === 'title') return String(a.title).localeCompare(String(b.title));
+                return String(b.date).localeCompare(String(a.date));
+            });
+
+            const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+            if (currentPage > totalPages) currentPage = totalPages;
+            const pageItems = filtered.slice((currentPage - 1) * perPage, currentPage * perPage);
+
+            const container = document.getElementById('posts-container');
+            container.className = viewMode === 'grid' ? 'grid grid-cols-1 sm:grid-cols-2 gap-5' : 'space-y-4';
+
+            if (!pageItems.length) {
+                container.innerHTML = `<div class="sm:col-span-2 glass-card p-10 rounded-xl text-center text-bluegray font-mono text-sm">No matching articles found.</div>`;
+            } else {
+                container.innerHTML = pageItems.map((p, idx) => {
+                    const isList = viewMode === 'list';
+                    const num = String((currentPage - 1) * perPage + idx + 1).padStart(2, '0');
+                    const fit = p.thumbnailFit === 'contain' ? 'object-contain' : 'object-cover';
+                    const media = (showThumbnails && p.thumbnail)
+                        ? `<div class="overflow-hidden bg-obsidian border-b ${isList ? 'sm:border-b-0 sm:border-r sm:w-48 shrink-0' : ''} border-charcoal aspect-video"><img src="${escapeHtml(p.thumbnail)}" alt="${escapeHtml(p.title)}" class="w-full h-full ${fit} group-hover:scale-[1.03] transition-transform duration-300" loading="lazy" onerror="this.parentElement.style.display='none'" /></div>`
+                        : '';
+                    return `
+                    <a href="${postHref(p.markdownFile)}" class="dossier-card overflow-hidden flex flex-col group">
+                        <div class="px-5 py-2 border-b border-charcoal/80 bg-charcoal/20 flex items-center justify-between text-[11px] font-mono">
+                            <span class="text-lime/90 font-bold">LOG // ${num}</span>
+                            <span class="text-bluegray whitespace-nowrap">${escapeHtml(formatDate(p.date))} · ${escapeHtml(p.readInfo.label)}</span>
+                        </div>
+                        <div class="flex ${isList ? 'flex-col sm:flex-row' : 'flex-col'} flex-1">
+                            ${media}
+                            <div class="p-5 flex flex-col justify-between flex-1 min-w-0">
+                                <div>
+                                    <span class="inline-block text-[10px] font-mono px-2 py-0.5 rounded bg-violet/15 text-violet border border-violet/30 mb-2.5">${escapeHtml(p.category || p.platform || 'Blog')}</span>
+                                    <h3 class="text-xl font-bold text-white group-hover:text-lime transition-colors mb-2">${escapeHtml(p.title)}</h3>
+                                    <p class="text-sm text-lightgray leading-relaxed mb-4">${escapeHtml(p.summary || '')}</p>
+                                </div>
+                                <div class="pt-3 border-t border-charcoal/80 flex items-center justify-between gap-2">
+                                    <div class="flex flex-wrap gap-1.5">${(p.tags || []).slice(0, 3).map(t => `<span class="text-[10px] font-mono text-bluegray">#${escapeHtml(t)}</span>`).join(' ')}</div>
+                                    <span class="text-xs font-mono font-semibold text-lime inline-flex items-center gap-1 shrink-0">Read <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>`;
+                }).join('');
+            }
+
+            const pag = document.getElementById('pagination-wrap');
+            pag.innerHTML = totalPages > 1 ? Array.from({ length: totalPages }, (_, i) => i + 1).map(n => `
+                <button type="button" data-page="${n}" class="px-3 py-1.5 rounded-lg font-mono text-xs border ${n === currentPage ? 'bg-lime text-obsidian border-lime font-bold' : 'border-charcoal text-lightgray hover:border-lime'}">${n}</button>
+            `).join('') : '';
+            pag.querySelectorAll('[data-page]').forEach(b => b.addEventListener('click', () => { currentPage = Number(b.dataset.page); renderPosts(); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+            lucide.createIcons();
+        }
+
+        async function init() {
+            await syncThemeFromMainConfig();
+            const cfg = await fetchCommentConfig('config/blog-config.txt');
+            document.getElementById('blog-title').textContent = cfg.blogTitle || 'Research & Writeups';
+            document.getElementById('blog-subtitle').textContent = cfg.blogSubtitle || '';
+            perPage = cfg.postsPerPage || 6;
+            showThumbnails = cfg.showThumbnails !== false;
+
+            allPosts = await Promise.all((cfg.posts || []).map(async p => ({
+                ...p,
+                readInfo: await estimatePostReadTime(p.markdownFile)
+            })));
+
+            // Stats
+            const tagCounts = new Map();
+            let totalMins = 0;
+            allPosts.forEach(p => {
+                totalMins += p.readInfo.minutes;
+                (p.tags || []).forEach(t => tagCounts.set(t, (tagCounts.get(t) || 0) + 1));
+            });
+            document.getElementById('stat-posts').textContent = String(allPosts.length);
+            document.getElementById('stat-tags').textContent = String(tagCounts.size);
+            document.getElementById('stat-mins').textContent = String(totalMins);
+
+            // Categories
+            const cats = ['All', ...new Set(allPosts.map(p => p.category || p.platform || 'General'))];
+            const catEl = document.getElementById('category-pills');
+            const renderCats = () => {
+                catEl.innerHTML = cats.map(c => `<button type="button" data-cat="${escapeHtml(c)}" class="px-3.5 py-1.5 rounded-full font-mono text-xs border transition-colors ${c === activeCategory ? 'bg-lime text-obsidian border-lime font-bold' : 'border-outerspace/70 text-lightgray hover:border-lime'}">${escapeHtml(c)}</button>`).join('');
+                catEl.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => { activeCategory = b.dataset.cat; currentPage = 1; renderCats(); renderFeatured(allPosts); renderPosts(); }));
+            };
+            renderCats();
+
+            // Tags cloud with active highlight
+            const tagsEl = document.getElementById('tags-cloud');
+            const renderTags = () => {
+                tagsEl.innerHTML = Array.from(tagCounts.entries()).map(([t, count]) => {
+                    const on = activeTag === t;
+                    return `<button type="button" data-tag="${escapeHtml(t)}" class="px-2.5 py-1 rounded-md font-mono text-xs border transition-colors ${on ? 'bg-lime/15 border-lime text-lime font-bold' : 'bg-obsidian border-charcoal text-lightgray hover:border-lime hover:text-lime'}">#${escapeHtml(t)} <span class="${on ? 'text-lime' : 'text-bluegray'}">(${count})</span></button>`;
+                }).join('');
+                tagsEl.querySelectorAll('[data-tag]').forEach(b => b.addEventListener('click', () => {
+                    activeTag = b.dataset.tag;
+                    document.getElementById('active-tag-name').textContent = `#${activeTag}`;
+                    document.getElementById('active-tag-banner').classList.remove('hidden');
+                    currentPage = 1;
+                    renderTags();
+                    renderFeatured(allPosts);
+                    renderPosts();
+                }));
+            };
+            renderTags();
+            document.getElementById('clear-tag-btn').addEventListener('click', () => {
+                activeTag = '';
+                document.getElementById('active-tag-banner').classList.add('hidden');
+                renderTags();
+                renderFeatured(allPosts);
+                renderPosts();
+            });
+
+            document.getElementById('search-input').addEventListener('input', e => { query = e.target.value; currentPage = 1; renderFeatured(allPosts); renderPosts(); });
+            document.getElementById('sort-select').addEventListener('change', e => { sortMode = e.target.value; renderPosts(); });
+            const gridBtn = document.getElementById('view-grid');
+            const listBtn = document.getElementById('view-list');
+            const syncViewBtns = () => {
+                gridBtn.className = `p-1.5 rounded ${viewMode === 'grid' ? 'bg-charcoal text-lime' : 'text-bluegray hover:text-white'}`;
+                listBtn.className = `p-1.5 rounded ${viewMode === 'list' ? 'bg-charcoal text-lime' : 'text-bluegray hover:text-white'}`;
+            };
+            gridBtn.addEventListener('click', () => { viewMode = 'grid'; syncViewBtns(); renderPosts(); });
+            listBtn.addEventListener('click', () => { viewMode = 'list'; syncViewBtns(); renderPosts(); });
+
+            renderFeatured(allPosts);
+            renderPosts();
+            runSeoEngine('blog', { title: document.title, description: cfg.blogSubtitle });
+            lucide.createIcons();
+        }
+        init();
+    </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+// ============================================================================
+// Dedicated Projects & Security Tooling Configuration (projects-config.txt)
+// Supports // single-line and /* multi-line */ comments + trailing commas
+// ============================================================================
+{
+    "pageTitle": "Projects & Security Tooling",
+    "pageSubtitle": "Custom offensive utilities, recon automation, and defensive engineering builds.",
+    "projects": [
+        {
+            "title": "Coming Soon — Security Automation Suite",
+            "type": "Security Tooling",
+            "status": "In Development",
+            "featured": true,
+            "year": "2026",
+            "thumbnail": "", // Add project screenshot or demo .gif path here
+            "description": "Modular Python & Bash tooling for automated attack-surface mapping, concurrency race testing, and clean PoC reporting.",
+            "highlights": [
+                "Concurrent request runner for race-condition verification",
+                "JS bundle endpoint & sink extractor",
+                "Structured Markdown PoC report generator"
+            ],
+            "tech": ["Python", "Bash", "API Integration"],
+            "github": "",
+            "demo": "",
+            "markdownFile": "projects/test.md"
+        }
+    ]
+}

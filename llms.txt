@@ -1,0 +1,12 @@
+# Ali Abbas Haidar (Raqin Al-Asraar) — Cybersecurity Researcher & Bug Hunter
+
+> Official portfolio, security archives, projects, and vulnerability research writeups.
+
+## Core Pages
+- [Portfolio Home](https://raqinalasraar.com/index.html): Profile, experience, certifications, CTF/CVE archives, and skills.
+- [Security Blog](https://raqinalasraar.com/blog.html): Searchable index of vulnerability writeups and advisories.
+- [Projects & Tooling](https://raqinalasraar.com/projects.html): Security automation and engineering tools.
+
+## Writeups & Advisories (Raw Markdown + Reader Links)
+- [How I Hacked a Website to Get Unlimited Credits](https://raqinalasraar.com/post.html?file=writeups%2FHow-I-Hacked-A-Website-To-Get-Unlimited-Credits.md) ([Raw Markdown](https://raqinalasraar.com/writeups/How-I-Hacked-A-Website-To-Get-Unlimited-Credits.md)): A walkthrough of how I discovered a race condition in a referral system that allowed manipulating credit balances — my first writeup.
+- [Stored XSS via Markdown javascript: Links in axeloz/filesharing](https://raqinalasraar.com/post.html?file=writeups%2FStored-XSS-via-Markdown.md) ([Raw Markdown](https://raqinalasraar.com/writeups/Stored-XSS-via-Markdown.md)): Root-cause analysis of a Stored Cross-Site Scripting vulnerability in axeloz/filesharing (< 2.14.3) where Markdown links bypassed HTML tag stripping.
