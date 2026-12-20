@@ -24,17 +24,6 @@
             "tags": ["race-condition", "business-logic", "burp-suite", "vdp"],
             "summary": "A walkthrough of how I discovered a race condition in a referral system that allowed manipulating credit balances — my first writeup.",
             "markdownFile": "writeups/How-I-Hacked-A-Website-To-Get-Unlimited-Credits.md"
-        },
-        {
-            "title": "Stored XSS via Markdown javascript: Links in axeloz/filesharing",
-            "date": "2026-08-18",
-            "category": "AppSec Research",
-            "platform": "Advisory",
-            "featured": false,
-            "thumbnail": "", // Add image or .gif path here
-            "tags": ["xss", "cwe-79", "markdown", "sanitization"],
-            "summary": "Root-cause analysis of a Stored Cross-Site Scripting vulnerability in axeloz/filesharing (< 2.14.3) where Markdown links bypassed HTML tag stripping.",
-            "markdownFile": "writeups/Stored-XSS-via-Markdown.md"
         }
     ]
 }

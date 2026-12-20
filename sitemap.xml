@@ -31,18 +31,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://raqinalasraar.com/post.html?file=writeups%2FStored-XSS-via-Markdown.md</loc>
-    <lastmod>2026-08-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://raqinalasraar.com/writeups/Stored-XSS-via-Markdown.md</loc>
-    <lastmod>2026-08-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://raqinalasraar.com/post.html?file=projects%2Ftest.md&amp;type=project</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>

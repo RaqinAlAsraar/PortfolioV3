@@ -9,4 +9,3 @@
 
 ## Writeups & Advisories (Raw Markdown + Reader Links)
 - [How I Hacked a Website to Get Unlimited Credits](https://raqinalasraar.com/post.html?file=writeups%2FHow-I-Hacked-A-Website-To-Get-Unlimited-Credits.md) ([Raw Markdown](https://raqinalasraar.com/writeups/How-I-Hacked-A-Website-To-Get-Unlimited-Credits.md)): A walkthrough of how I discovered a race condition in a referral system that allowed manipulating credit balances — my first writeup.
-- [Stored XSS via Markdown javascript: Links in axeloz/filesharing](https://raqinalasraar.com/post.html?file=writeups%2FStored-XSS-via-Markdown.md) ([Raw Markdown](https://raqinalasraar.com/writeups/Stored-XSS-via-Markdown.md)): Root-cause analysis of a Stored Cross-Site Scripting vulnerability in axeloz/filesharing (< 2.14.3) where Markdown links bypassed HTML tag stripping.

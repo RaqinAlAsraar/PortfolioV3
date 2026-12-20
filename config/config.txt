@@ -32,56 +32,85 @@
     "preloaderMode": "first-visit",
 
     "quote": {
-        "text": "Silence in the system does not mean safety; look deeper into the logic.",
-        "author": "Raqin Al-Asraar"
+        "text": "Knowledge is authority; whoever possesses it prevails, and whoever lacks it is prevailed over.",
+        "author": "Imam Ali (AS)"
     },
 
+    "heroDescription": "In the darkest corners of silence, my existence whispers without being known—tracing the unseen logic behind every system.",
     "heroTypingWords": [
         "Cybersecurity Researcher", 
         "Bug Hunter", 
         "Web Pentester"
     ],
-    "vulnsDiscovered": 2,
+    "vulnsDiscovered": "20+",
     "resume": {
         "label": "Download Resume",
-        "url": "files/python-for-cybersecurity.pdf"
+        "url": "files/Ali_Abbas_Haidar_Resume.pdf"
     },
     "customEmails": [
         {
             "label": "Primary / Security",
-            "address": "aliabbashaidar313@gmail.com"
+            "address": "ping@raqinalasraar.com"
         }
     ],
     "about": {
         "paragraphs": [
-            "I am <span class=\"text-lime font-bold drop-shadow-[0_0_8px_rgba(198,255,51,0.8)]\">Ali Abbas Haidar</span>, also known as <span class=\"text-violet font-bold drop-shadow-[0_0_8px_rgba(125,57,235,0.8)]\">Raqin Al-Asraar</span>. I am dedicated to protecting privacy and ensuring human security. My true passion lies in the art of ethical hacking.",
-            "My approach to security is highly methodical and strategic. I dig deep into the architecture, understanding how data flows, identifying flaws and vulnerabilities. I code to understand systems, and I break them to secure them. I wish to become a better version of myself every day.",
-            "Beyond the terminal, I try to practice soft skills like patience, critical thinking, discipline, and strategy making to serve my passion with full dedication."
-        ],
-        "terminalCmds": [
-            { "cmd": "whoami", "output": "Raqin Al-Asraar [›_ ]" },
-            { "cmd": "cat /etc/skills", "output": "Security Research, Bug Hunting, Coding" },
-            { "cmd": "netstat -an | grep ESTABLISHED", "output": "Active Connection: Constantly growing knowledge and skills" },
-            { "cmd": "./execute_payload.sh", "output": "[*] Deploying payloads... \n[+] Access Granted. Ready to hunt." }
+            "I am <span class=\"text-lime font-bold drop-shadow-[0_0_8px_rgba(198,255,51,0.8)]\">Ali Abbas Haidar</span>, working under the alias <span class=\"text-violet font-bold drop-shadow-[0_0_8px_rgba(125,57,235,0.8)]\">Raqin Al-Asraar</span>. I spend my time testing web applications, APIs, and access boundaries—looking for the quiet logic flaws that automated scanners walk right past.",
+            "I write code to understand how systems are built, and test them manually to see where their assumptions break. Most real vulnerabilities live in business logic, trust boundaries, and edge cases nobody thought to question.",
+            "Outside the terminal, I focus on patience, disciplined observation, and sharpening how I read complex architectures—treating every engagement like an investigation rather than a checklist."
         ]
     },
     "experience": [
         {
-            "title": "Security Researcher & Bug Hunter",
-            "organization": "Independent",
-            "date": "2025 - Present",
-            "description": "Actively researching web application vulnerabilities. Focusing on identifying and reporting high-impact bugs in public programs."
+            "title": "VAPT & Web Pentesting Intern",
+            "organization": "WhiteDavid 23 · Remote",
+            "date": "Oct 2026 - Present",
+            "description": "Ongoing internship focused on Vulnerability Assessment and Penetration Testing (VAPT), web application security testing, and risk analysis."
         },
         {
-            "title": "HackwithIndiaa",
-            "organization": "Hackathon",
-            "date": "2026",
-            "description": "Competed against many security enthusiasts. Secured Rank 43 and won APIsec ACP voucher, demonstrated practical exploitation skills and rapid problem-solving under time constraints.",
-            "documentLink": "files/student.png",
-            "documentName": "View Certificate"
+            "title": "Cybersecurity Intern",
+            "organization": "CodeNova · Remote",
+            "date": "Oct 2026 - Nov 2026",
+            "description": "Completed a 4-week cybersecurity internship program covering practical security research, penetration testing fundamentals, and collaborative technical tasks.",
+            "documentLink": "files/codenova-internship-certificate.pdf",
+            "documentName": "View Certificate",
+            "secondaryDocLink": "files/codenova-lor.pdf",
+            "secondaryDocName": "View LoR"
+        },
+        {
+            "title": "Security Researcher & Bug Hunter",
+            "organization": "Independent",
+            "date": "Oct 2025 - Present",
+            "description": "Actively researching web application vulnerabilities, focusing on identifying and reporting high-impact bugs in self-hosted programs and labs for continuous learning and progression."
+        },
+        {
+            "title": "pwn.college — Security Training & Labs",
+            "organization": "Arizona State University (pwn.college)",
+            "date": "Jun 2026 - Present · Orange Belt",
+            "description": "Hands-on offensive security and systems exploitation training on pwn.college, currently focused on completing the Orange Belt modules.",
+            "documentLink": "https://pwn.college/hacker/172167",
+            "documentName": "pwn.college Profile"
         }
     ],
     "certifications": [
+        {
+            "name": "BSCP",
+            "issuer": "PortSwigger",
+            "date": "2026",
+            "status": "Soon",
+            "statusColor": "outerspace",
+            "icon": "https://www.kali.org/tools/burpsuite/images/burpsuite-logo.svg",
+            "documentLink": "#certifications"
+        },
+        {
+            "name": "APIsec Certified Practitioner",
+            "issuer": "APIsec",
+            "date": "2026",
+            "status": "Going On",
+            "statusColor": "violet",
+            "icon": "https://images.credly.com/size/200x200/images/722366ec-1535-4d51-ac31-f5294833e3d4/blob.png",
+            "documentLink": "#certifications"
+        },
         {
             "name": "Python For Cybersecurity",
             "issuer": "Infosec",
@@ -99,61 +128,6 @@
             "statusColor": "violet", 
             "icon": "https://cdn.simpleicons.org/c++",
             "documentLink": "#certifications"
-        },
-        {
-            "name": "Kali Linux",
-            "issuer": "Udemy",
-            "date": "2026",
-            "status": "Certified",
-            "statusColor": "lime", 
-            "icon": "https://www.kali.org/images/favicon-dark.png",
-            "documentLink": "files/UC-84f5c73c-3073-416c-b43d-1d3c24601ecc.pdf"
-        },
-        {
-            "name": "SQL Programming",
-            "issuer": "LinkedIn",
-            "date": "2026",
-            "status": "Certified",
-            "statusColor": "lime", 
-            "icon": "https://cdn.simpleicons.org/mysql",
-            "documentLink": "files/sql.pdf"
-        },
-         {
-            "name": "Bash",
-            "issuer": "Udemy",
-            "date": "2026",
-            "status": "Certified",
-            "statusColor": "lime", 
-            "icon": "https://cdn.simpleicons.org/gnubash",
-            "documentLink": "files/bash.jpg"
-        },
-        {
-            "name": "APIsec Certified Practitioner",
-            "issuer": "APIsec",
-            "date": "2026",
-            "status": "Soon",
-            "statusColor": "outerspace",
-            "icon": "https://images.credly.com/size/200x200/images/722366ec-1535-4d51-ac31-f5294833e3d4/blob.png",
-            "documentLink": "#certifications"
-        },
-        {
-            "name": "BSCP",
-            "issuer": "PortSwigger",
-            "date": "2026",
-            "status": "Soon",
-            "statusColor": "outerspace",
-            "icon": "https://www.kali.org/tools/burpsuite/images/burpsuite-logo.svg",
-            "documentLink": "#certifications"
-        }
-    ],
-    "projects": [
-        {
-            "title": "Coming Soon...",
-            "type": "Security Tooling",
-            "description": "",
-            "tech": ["Python", "Bash", "API Integration"],
-            "github": "",
-            "markdownFile": "projects/test.md"
         }
     ],
     "skills": [
@@ -198,55 +172,38 @@
             ]
         }
     ],
-    "writeups": [
-        {
-             "title": "How I Hacked a Website to Get Unlimited Credits",
-             "date": "2026-08-09",
-             "platform": "My Blog",
-             "summary": "A walkthrough of how I discovered a race condition that allowed me to manipulate credit balances – my first writeup.",
-             "markdownFile": "writeups/How-I-Hacked-A-Website-To-Get-Unlimited-Credits.md"
-        }
-    ],
     "ctfArchive": [
+        {
+            "event": "Evil Trust CTF",
+            "date": "Nov 2026",
+            "category": "Team · prometheus",
+            "rank": "#5",
+            "notes": "Team prometheus (4228 pts) · FerroGlyph 2026 CTF.",
+            "link": "files/evil-trust-ctf-2026.pdf"
+        },
+        {
+            "event": "BSides Mumbai CTF",
+            "date": "2026",
+            "category": "Team · L00p_H0l3_Hun13r5",
+            "rank": "#7",
+            "notes": "Team L00p_H0l3_Hun13r5 · Secured #7 at BSides Mumbai CTF.",
+            "link": "https://www.bsidesmumbai.in/#ctf"
+        },
         {
             "event": "HackwithIndiaa CTF",
             "date": "2026",
-            "category": "Web & API",
-            "rank": "Rank 43",
-            "notes": "Practical web and API exploitation; awarded APIsec ACP voucher.",
+            "category": "Solo",
+            "rank": "#43",
+            "notes": "Competed solo; secured #43 and won an APIsec ACP voucher.",
             "link": "files/student.png"
         },
         {
-            "event": "NahamCon CTF (Placeholder)",
-            "date": "2026",
-            "category": "Web Exploitation",
-            "rank": "Top 10%",
-            "notes": "Solved SSRF, JWT, and race condition web challenges.",
-            "link": "https://ctftime.org"
-        },
-        {
-            "event": "PicoCTF (Placeholder)",
-            "date": "2025",
-            "category": "Web / Forensics",
-            "rank": "Participant",
-            "notes": "Completed web exploitation and binary analysis tracks.",
-            "link": "https://picoctf.org"
-        },
-        {
-            "event": "HackTheBox Cyber Apocalypse (Placeholder)",
-            "date": "2025",
-            "category": "Offensive Web",
-            "rank": "Team Entry",
-            "notes": "Focused on authentication bypass and prototype pollution.",
-            "link": "https://www.hackthebox.com"
-        },
-        {
-            "event": "DEF CON Quals (Placeholder)",
-            "date": "2025",
-            "category": "AppSec",
-            "rank": "Participant",
-            "notes": "Analyzed web services and custom protocol challenges.",
-            "link": "https://defcon.org"
+            "event": "Null Origin CTF",
+            "date": "Sep 2026",
+            "category": "Team · localhost",
+            "rank": "#56",
+            "notes": "Team localhost · 24-hour International CTF (CyberHX).",
+            "link": "files/null-origin-ctf-2026.jpg"
         }
     ],
     "hallOfFame": [
@@ -288,53 +245,17 @@
     ],
     "cves": [
         {
-            "id": "CVE-2026-XXXX (Advisory)",
+            "id": "CVE-2026-129430",
             "target": "axeloz/filesharing (< 2.14.3)",
             "severity": "Medium",
             "cvss": "5.4",
             "date": "2026",
             "summary": "Stored Cross-Site Scripting (XSS) via Markdown javascript: links in bundle description.",
-            "markdownFile": "writeups/Stored-XSS-via-Markdown.md"
-        },
-        {
-            "id": "CVE-2026-0001 (Placeholder)",
-            "target": "Sample Web CMS (< 3.2.1)",
-            "severity": "High",
-            "cvss": "8.1",
-            "date": "2026",
-            "summary": "Authentication bypass via improper JWT signature verification.",
-            "url": "https://cve.mitre.org"
-        },
-        {
-            "id": "CVE-2026-0002 (Placeholder)",
-            "target": "Sample API Gateway (< 1.8.0)",
-            "severity": "Critical",
-            "cvss": "9.1",
-            "date": "2026",
-            "summary": "Server-Side Request Forgery (SSRF) in webhook validation endpoint.",
-            "url": "https://cve.mitre.org"
-        },
-        {
-            "id": "CVE-2025-0003 (Placeholder)",
-            "target": "Sample File Portal (< 2.0.4)",
-            "severity": "High",
-            "cvss": "7.5",
-            "date": "2025",
-            "summary": "Path traversal in archive download handler allowing arbitrary file read.",
-            "url": "https://cve.mitre.org"
-        },
-        {
-            "id": "CVE-2025-0004 (Placeholder)",
-            "target": "Sample Admin Panel (< 4.1.0)",
-            "severity": "Medium",
-            "cvss": "6.1",
-            "date": "2025",
-            "summary": "Reflected XSS in search query parameter bypassing CSP.",
-            "url": "https://cve.mitre.org"
+            "url": "https://www.cve.org/CVERecord?id=CVE-2026-129430"
         }
     ],
     "contactLinks": [
-        { "name": "Email", "icon": "https://cdn.simpleicons.org/gmail", "href": "mailto:aliabbashaidar313@gmail.com", "bg": "bg-charcoal hover:bg-white text-white hover:text-obsidian" },
+        { "name": "Email", "icon": "https://cdn.simpleicons.org/gmail", "href": "mailto:ping@raqinalasraar.com", "bg": "bg-charcoal hover:bg-white text-white hover:text-obsidian" },
         { "name": "GitHub", "icon": "https://cdn.simpleicons.org/github", "href": "https://github.com/raqinalasraar", "bg": "bg-charcoal hover:bg-[#2dba4e] text-white" },
         { "name": "LinkedIn", "icon": "https://img.icons8.com/?size=100&id=8808&format=png&color=000000", "href": "https://www.linkedin.com/in/ali-abbas-haidar-18b76539b", "bg": "bg-charcoal hover:bg-[#0077b5] text-white" }
     ]

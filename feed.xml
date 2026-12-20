@@ -11,12 +11,5 @@
       <pubDate>2026-08-09</pubDate>
       <description>A walkthrough of how I discovered a race condition in a referral system that allowed manipulating credit balances — my first writeup.</description>
     </item>
-    <item>
-      <title>Stored XSS via Markdown javascript: Links in axeloz/filesharing</title>
-      <link>https://raqinalasraar.com/post.html?file=writeups%2FStored-XSS-via-Markdown.md</link>
-      <guid>https://raqinalasraar.com/post.html?file=writeups%2FStored-XSS-via-Markdown.md</guid>
-      <pubDate>2026-08-18</pubDate>
-      <description>Root-cause analysis of a Stored Cross-Site Scripting vulnerability in axeloz/filesharing (&lt; 2.14.3) where Markdown links bypassed HTML tag stripping.</description>
-    </item>
   </channel>
 </rss>

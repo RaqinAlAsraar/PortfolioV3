@@ -330,8 +330,8 @@
                 <h2 class="text-xl sm:text-2xl md:text-3xl text-bluegray font-light mb-6 min-h-[2.25rem]">
                     <span class="text-violet font-mono">&gt;</span> <span id="typewriter-text" class="text-lime font-mono"></span><span class="animate-blink text-lime">_</span>
                 </h2>
-                <p class="max-w-2xl text-base sm:text-lg mb-8 leading-relaxed text-lightgray">
-                    There is a hidden narrative within every system. I look beyond the surface to uncover logic flaws—driven by a methodical pursuit of truth and the quiet defense of digital integrity. I hunt vulnerabilities to secure the cyberspace and protect its users.
+                <p id="hero-description" class="max-w-2xl text-base sm:text-lg mb-8 leading-relaxed text-lightgray italic">
+                    In the darkest corners of silence, my existence whispers without being known—tracing the unseen logic behind every system.
                 </p>
                 <div class="flex flex-wrap gap-3 sm:gap-4 mt-1">
                     <a id="hero-writeups-btn" href="blog.html" class="bg-lime text-obsidian px-5 py-2.5 rounded-lg font-bold hover:bg-white transition-colors duration-200 flex items-center gap-2 text-sm sm:text-base">
@@ -389,7 +389,7 @@
             <div class="max-w-4xl space-y-5 text-base sm:text-lg" id="about-text-container"></div>
             <blockquote id="quote-block" class="mt-8 max-w-2xl border-l-2 border-violet/70 pl-5 py-1">
                 <p id="quote-text" class="text-base sm:text-lg italic text-white/90 leading-relaxed"></p>
-                <footer id="quote-author" class="mt-2 text-xs font-mono text-bluegray"></footer>
+                <footer id="quote-author" class="mt-2.5 text-sm sm:text-base font-mono font-semibold text-white/90 tracking-wide"></footer>
             </blockquote>
         </section>
 
@@ -533,13 +533,25 @@
         document.addEventListener('DOMContentLoaded', async () => {
             initNetworkBackground();
             try {
-                const response = await fetch('config/config.txt', { cache: 'no-store' });
-                if (!response.ok) throw new Error();
-                configData = parseConfigWithComments(await response.text());
+                const [mainRes, blogRes, projRes] = await Promise.all([
+                    fetch('config/config.txt', { cache: 'no-store' }),
+                    fetch('config/blog-config.txt', { cache: 'no-store' }).catch(() => null),
+                    fetch('config/projects-config.txt', { cache: 'no-store' }).catch(() => null)
+                ]);
+                if (!mainRes.ok) throw new Error();
+                configData = parseConfigWithComments(await mainRes.text());
+                if (blogRes && blogRes.ok) {
+                    const blogCfg = parseConfigWithComments(await blogRes.text());
+                    configData.writeups = blogCfg.posts || [];
+                }
+                if (projRes && projRes.ok) {
+                    const projCfg = parseConfigWithComments(await projRes.text());
+                    configData.projects = projCfg.projects || [];
+                }
             } catch {
                 configData = {
                     heroTypingWords: ["Cybersecurity Researcher"],
-                    about: { paragraphs: [], terminalCmds: [{ cmd: "whoami", output: "Raqin Al-Asraar" }] },
+                    about: { paragraphs: [] },
                     experience: [], certifications: [], ctfArchive: [], hallOfFame: [], cves: [],
                     projects: [], skills: [], writeups: [], contactLinks: [], customEmails: []
                 };
@@ -584,6 +596,8 @@
             const hideEl = (el) => { if (el) el.style.display = 'none'; };
 
             // Hero features
+            const heroDescEl = document.getElementById('hero-description');
+            if (heroDescEl && configData.heroDescription) heroDescEl.textContent = configData.heroDescription;
             if (!isEnabled('threatGlobe')) {
                 hideEl(document.getElementById('mini-decor-card'));
                 const intro = document.getElementById('hero-intro-col');
@@ -656,9 +670,17 @@
             }
 
             document.getElementById('experience-container').innerHTML = (configData.experience || []).map((exp, idx) => {
-                const docBtn = exp.documentLink && exp.documentLink !== '#'
-                    ? `<button type="button" onclick="openCertModal('${escapeHtml(exp.documentLink)}', '${escapeHtml(exp.title)}')" class="mt-4 inline-flex items-center gap-2 text-xs font-mono text-lime border border-lime/30 bg-lime/10 hover:bg-lime hover:text-obsidian px-3 py-2 rounded transition-all"><i data-lucide="external-link" class="w-4 h-4"></i> ${escapeHtml(exp.documentName || 'View Document')}</button>`
-                    : '';
+                const btns = [];
+                if (exp.documentLink && exp.documentLink !== '#') {
+                    const isExt = /^https?:\/\//i.test(exp.documentLink);
+                    btns.push(isExt
+                        ? `<a href="${escapeHtml(exp.documentLink)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-mono text-lime border border-lime/30 bg-lime/10 hover:bg-lime hover:text-obsidian px-3 py-2 rounded transition-all"><i data-lucide="external-link" class="w-4 h-4"></i> ${escapeHtml(exp.documentName || 'View Link')}</a>`
+                        : `<button type="button" onclick="openCertModal('${escapeHtml(exp.documentLink)}', '${escapeHtml(exp.title)}')" class="inline-flex items-center gap-2 text-xs font-mono text-lime border border-lime/30 bg-lime/10 hover:bg-lime hover:text-obsidian px-3 py-2 rounded transition-all"><i data-lucide="external-link" class="w-4 h-4"></i> ${escapeHtml(exp.documentName || 'View Document')}</button>`);
+                }
+                if (exp.secondaryDocLink && exp.secondaryDocLink !== '#') {
+                    btns.push(`<button type="button" onclick="openCertModal('${escapeHtml(exp.secondaryDocLink)}', '${escapeHtml(exp.title)} — LoR')" class="inline-flex items-center gap-2 text-xs font-mono text-violet border border-violet/35 bg-violet/10 hover:bg-violet hover:text-white px-3 py-2 rounded transition-all"><i data-lucide="file-check" class="w-4 h-4"></i> ${escapeHtml(exp.secondaryDocName || 'View LoR')}</button>`);
+                }
+                const docBtn = btns.length ? `<div class="mt-4 flex flex-wrap gap-2.5">${btns.join('')}</div>` : '';
                 return `
                 <div class="relative pl-6 sm:pl-10 group">
                     <div class="absolute left-[-9px] top-1.5 w-4 h-4 rounded-full bg-violet border-4 border-obsidian group-hover:bg-lime transition-all duration-300"></div>
@@ -803,9 +825,10 @@
                     <div class="group py-4 px-5 border-l-2 border-l-transparent hover:border-l-lime hover:bg-white/[0.025] transition-all flex items-center justify-between gap-4">
                         <div class="flex items-center gap-4 min-w-0">
                             <span class="text-xs font-mono text-lime/70 font-bold w-6 shrink-0">${String(i + 1).padStart(2, '0')}</span>
-                            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 min-w-0">
+                            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 min-w-0">
                                 <span class="text-sm sm:text-base font-bold text-white group-hover:text-lime transition-colors truncate">${escapeHtml(c.event)}</span>
                                 <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-violet/15 text-violet border border-violet/30">${escapeHtml(c.rank || '')}</span>
+                                ${c.category ? `<span class="text-xs font-mono text-lightgray">${escapeHtml(c.category)}</span>` : ''}
                                 <span class="text-xs font-mono text-bluegray">${escapeHtml(c.date || '')}</span>
                             </div>
                         </div>
