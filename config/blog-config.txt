@@ -9,7 +9,7 @@
         "name": "Ali Abbas Haidar",
         "handle": "Raqin Al-Asraar",
         "role": "Cybersecurity Researcher & Bug Hunter",
-        "bio": "Methodical manual hunter focused on web/API logic flaws, parser differentials, and responsible disclosure."
+        "bio": "Methodical curious hunter focused on web/API logic flaws, parser differentials, and responsible disclosure."
     },
     "postsPerPage": 6,
     "showThumbnails": true, // Set false to hide all blog card thumbnails globally
@@ -24,6 +24,17 @@
             "tags": ["race-condition", "business-logic", "burp-suite", "vdp"],
             "summary": "A walkthrough of how I discovered a race condition in a referral system that allowed manipulating credit balances — my first writeup.",
             "markdownFile": "writeups/How-I-Hacked-A-Website-To-Get-Unlimited-Credits.md"
+        },
+        {
+            "title": "How I Dicovered My First (and Easiest) XSS",
+            "date": "2026-12-21",
+            "category": "Bug Bounty",
+            "platform": "My Blog",
+            "featured": false,
+            "thumbnail": "https://i.pinimg.com/736x/94/c8/86/94c8867da0bf736bdbdc0fcf1a6d4ec0.jpg",
+            "tags": ["xss", "vdp"],
+            "summary": "A walkthrough of discovering my first XSS and understanding website behaviour to build a working payload.",
+            "markdownFile": "writeups/How-I-Discovered-My-First-and-Easiest-XSS.md"
         }
     ]
 }
