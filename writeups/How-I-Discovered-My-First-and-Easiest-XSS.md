@@ -30,7 +30,7 @@ Instead of guessing randomly, I broke the payload down word by word to find exac
 
 And finally, the XSS popup fired.
 
-![XSS PoC Screenshot](https://raw.githubusercontent.com/RaqinAlAsraar/portfolio/refs/heads/main/images/college-xss.jpg)
+![XSS PoC Screenshot](https://raw.githubusercontent.com/RaqinAlAsraar/portfoliov3/refs/heads/main/images/college-xss.jpg)
 
 ## Root Cause & Remediation
 
