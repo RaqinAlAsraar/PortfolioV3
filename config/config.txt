@@ -4,7 +4,7 @@
 // ============================================================================
 {
     // Theme: "cyber" (obsidian/lime/violet) or "blood" (pure black + glowing blood red)
-    "theme": "cyber",
+    "theme": "blood",
 
     // Enable or disable any component or feature (true = show, false = hide)
     "features": {
