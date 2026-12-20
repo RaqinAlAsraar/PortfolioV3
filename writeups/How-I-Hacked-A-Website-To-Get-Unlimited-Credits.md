@@ -94,7 +94,7 @@ So don't stop. Keep moving. Your potential shouldn't be measured by money, but b
 
 ## Screenshots
 
-> ![Screenshot here](https://raw.githubusercontent.com/RaqinAlAsraar/portfolio/refs/heads/main/images/IMG_20260809_041247.jpg)
+> ![Screenshot here](https://raw.githubusercontent.com/RaqinAlAsraar/portfoliov3/refs/heads/main/images/IMG_20260809_041247.jpg)
 
 ---
 
