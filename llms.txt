@@ -9,3 +9,4 @@
 
 ## Writeups & Advisories (Raw Markdown + Reader Links)
 - [How I Hacked a Website to Get Unlimited Credits](https://raqinalasraar.com/post.html?file=writeups%2FHow-I-Hacked-A-Website-To-Get-Unlimited-Credits.md) ([Raw Markdown](https://raqinalasraar.com/writeups/How-I-Hacked-A-Website-To-Get-Unlimited-Credits.md)): A walkthrough of how I discovered a race condition in a referral system that allowed manipulating credit balances — my first writeup.
+- [How I Dicovered My First (and Easiest) XSS](https://raqinalasraar.com/post.html?file=writeups%2FHow-I-Discovered-My-First-and-Easiest-XSS.md) ([Raw Markdown](https://raqinalasraar.com/writeups/How-I-Discovered-My-First-and-Easiest-XSS.md)): A walkthrough of discovering my first XSS and understanding website behaviour to build a working payload.
