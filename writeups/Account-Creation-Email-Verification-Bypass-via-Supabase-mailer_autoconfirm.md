@@ -1,7 +1,3 @@
-# Account Creation Email Verification Bypass via Supabase `mailer_autoconfirm`
-
-*During testing a B2B website, I found a configuration that wasn’t supposed to be true. One small oversight led to an authentication bypass.*
-
 > *In the name of Allah, the Most Gracious, the Most Merciful.*
 
 First, I would like to declare that because of the security policy of the program, I will keep the website name redacted. During testing a B2B startup platform, which was about creating an online shop and managing it, I came to know that it was using **Supabase** for storing users’ account data.
