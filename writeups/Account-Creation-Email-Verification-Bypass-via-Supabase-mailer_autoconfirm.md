@@ -89,6 +89,7 @@ This single misconfiguration opened an unintentional backdoor for attackers to s
 
 **Always be curious about whatever you see.** You don’t need to learn everything before you begin hunting; most of the things you learn happen once you start. Also, as a developer, you should make sure that nothing is left misconfigured.
 
+***
 
 *By Rαqιη Αλ Αѕʀααʀ*
 
