@@ -6,7 +6,6 @@
     <title>Ali Abbas Haidar | Raqin Al-Asraar [›_ ]</title>
     
     <link rel="icon" href="favicon.ico" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C6FF33' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/></svg>">
     <link rel="alternate" type="application/rss+xml" title="Raqin Al-Asraar Blog RSS" href="feed.xml">
     <meta name="description" content="Portfolio & Security Blog of Ali Abbas Haidar (Raqin Al-Asraar) - Cybersecurity Researcher & Bug Hunter.">
     <meta name="robots" content="index, follow, max-image-preview:large">
@@ -18,10 +17,6 @@
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
-    
-    <!-- Marked.js -->
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <!-- Three.js (3D WebGL) -->
     <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
     <!-- Lucide Icons -->
@@ -49,8 +44,7 @@
                         mono: ['"JetBrains Mono"', 'monospace']
                     },
                     animation: { 
-                        'blink': 'blink 1s step-end infinite',
-                        'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite'
+                        'blink': 'blink 1s step-end infinite'
                     },
                     keyframes: { blink: { '0%, 100%': { opacity: 1 }, '50%': { opacity: 0 } } }
                 }
@@ -130,15 +124,6 @@
             border-color: rgba(255, 51, 75, 0.28);
         }
 
-        /* Loading Screen UI */
-        #cyber-canvas { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
-        .term-cursor { display: inline-block; width: 8px; height: 16px; background-color: #C6FF33; animation: blink 1s step-end infinite; vertical-align: middle; }
-
-        /* Isolated Views */
-        .isolated-view { display: none; }
-        .isolated-view.active { display: block; animation: quickFadeIn 0.2s ease forwards; }
-        @keyframes quickFadeIn { from { opacity: 0; } to { opacity: 1; } }
-        
         /* Floating Scroll to Top */
         #scrollTopBtn { transition: opacity 0.3s, transform 0.3s; }
         #scrollTopBtn.hidden-fab { opacity: 0; pointer-events: none; transform: translateY(20px); }
@@ -286,32 +271,6 @@
         <i data-lucide="arrow-up" class="w-5 h-5"></i>
     </button>
 
-    <!-- ISOLATED VIEW: Writeups Blog / Tools -->
-    <div id="isolated-container" class="isolated-view pt-24 pb-24 px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full min-h-screen">
-        <a href="#main" class="inline-flex mb-8 text-lime items-center gap-2 hover:text-white transition-colors font-mono border border-lime/30 bg-lime/10 px-4 py-2 rounded-lg backdrop-blur-md">
-            <i data-lucide="arrow-left" class="w-4 h-4"></i> Return to Main Server
-        </a>
-        <div id="isolated-content"></div>
-    </div>
-
-    <!-- ISOLATED VIEW: Markdown Reader -->
-    <div id="markdown-reader" class="isolated-view fixed inset-0 z-[100] bg-obsidian/95 backdrop-blur-xl overflow-y-auto w-full h-[100dvh]">
-        <div id="reader-progress" class="sticky top-0 left-0 h-1 bg-gradient-to-r from-violet to-lime z-50 transition-[width] duration-75" style="width:0%"></div>
-        <div class="max-w-4xl mx-auto px-4 py-8 md:py-14 pb-32">
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
-                <button onclick="window.history.back()" class="text-lime flex items-center gap-2 hover:text-white transition-colors font-mono text-sm">
-                    <i data-lucide="arrow-left" class="w-5 h-5"></i> Close Report
-                </button>
-                <button id="copy-report-link" class="text-xs font-mono px-3 py-1.5 rounded border border-outerspace text-lightgray hover:border-lime hover:text-lime transition-colors flex items-center gap-1.5">
-                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Link
-                </button>
-            </div>
-            <div class="bg-charcoal/30 border border-outerspace rounded-xl p-6 md:p-10 shadow-[0_0_30px_rgba(0,0,0,0.5)]">
-                <article id="markdown-content" class="prose prose-invert max-w-none font-sans prose-a:text-lime prose-code:text-lime prose-blockquote:border-lime"></article>
-            </div>
-        </div>
-    </div>
-
     <!-- MAIN CONTINUOUS SCROLL VIEW -->
     <main id="main-scroll-view" class="flex-grow pt-24 pb-28 md:pb-16 px-5 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full space-y-28">
         
@@ -337,10 +296,7 @@
                     <a id="hero-writeups-btn" href="blog.html" class="bg-lime text-obsidian px-5 py-2.5 rounded-lg font-bold hover:bg-white transition-colors duration-200 flex items-center gap-2 text-sm sm:text-base">
                         <i data-lucide="file-text" class="w-4 h-4"></i> Read Writeups
                     </a>
-                    <a id="hero-tools-btn" href="projects.html" class="glass-card hover:border-violet text-white px-5 py-2.5 rounded-lg font-medium hover:bg-violet/10 transition-colors duration-200 flex items-center gap-2 text-sm sm:text-base">
-                        <i data-lucide="terminal-square" class="w-4 h-4 text-violet"></i> View Projects
-                    </a>
-                    <a id="hero-resume-btn" href="files/python-for-cybersecurity.pdf" download class="glass-card hover:border-lime text-lime px-5 py-2.5 rounded-lg font-mono font-medium hover:bg-lime/10 transition-colors duration-200 flex items-center gap-2 text-sm sm:text-base">
+                    <a id="hero-resume-btn" href="files/Ali_Abbas_Haidar_Resume.pdf" download class="glass-card hover:border-lime text-lime px-5 py-2.5 rounded-lg font-mono font-medium hover:bg-lime/10 transition-colors duration-200 flex items-center gap-2 text-sm sm:text-base">
                         <i data-lucide="download" class="w-4 h-4"></i> <span>Download Resume</span>
                     </a>
                 </div>
@@ -493,35 +449,6 @@
             .replace(/&/g, '&amp;').replace(/</g, '&lt;')
             .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
-        function sanitizeHtml(html) {
-            const tpl = document.createElement('template');
-            tpl.innerHTML = html;
-            tpl.content.querySelectorAll('script, iframe, object, embed').forEach(el => el.remove());
-            tpl.content.querySelectorAll('*').forEach(el => {
-                for (const attr of [...el.attributes]) {
-                    if (attr.name.toLowerCase().startsWith('on')) el.removeAttribute(attr.name);
-                }
-                if (el.hasAttribute('href')) {
-                    const v = el.getAttribute('href').trim();
-                    if (!/^(https?:|mailto:|#|\/|\.\/|\.\.\/)/i.test(v) && /^[a-z]+:/i.test(v)) {
-                        el.setAttribute('href', '#');
-                    }
-                }
-                if (el.tagName === 'IMG') {
-                    const src = el.getAttribute('src') || '';
-                    const m = src.match(/\/images\/([^/?#]+)$/);
-                    if (m) {
-                        el.addEventListener('error', function () {
-                            if (!this.dataset.fb) { this.dataset.fb = '1'; this.src = 'images/' + m[1]; }
-                        });
-                    }
-                }
-            });
-            return tpl.innerHTML;
-        }
-
-        function initNetworkBackground() {}
-
         function parseConfigWithComments(raw = '') {
             // Strip // and /* */ comments while preserving // inside quoted strings (e.g. https://...)
             const stripped = raw.replace(/"(?:\\.|[^"\\])*"|\/\/[^\n]*|\/\*[\s\S]*?\*\//g, m => (m.startsWith('"') ? m : ''));
@@ -531,7 +458,6 @@
         }
 
         document.addEventListener('DOMContentLoaded', async () => {
-            initNetworkBackground();
             try {
                 const [mainRes, blogRes, projRes] = await Promise.all([
                     fetch('config/config.txt', { cache: 'no-store' }),
@@ -569,24 +495,10 @@
 
         function handleHash() {
             const hash = window.location.hash;
-            if (hash.startsWith('#report=')) {
-                openIsolatedView('none');
-                loadMarkdown(decodeURIComponent(hash.split('=')[1]));
-                return;
-            } else {
-                closeReader();
-            }
-            if (hash === '#writeups') {
-                openIsolatedView('writeups');
-            } else if (hash === '#tools') {
-                openIsolatedView('projects');
-            } else {
-                closeIsolatedViews();
-                if (hash && document.querySelector(hash)) {
-                    document.querySelector(hash).scrollIntoView({ behavior: 'smooth' });
-                } else if (!hash) {
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                }
+            if (hash && document.querySelector(hash)) {
+                document.querySelector(hash).scrollIntoView({ behavior: 'smooth' });
+            } else if (!hash) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         }
 
@@ -953,140 +865,15 @@
             });
         }
 
-        function openIsolatedView(type) {
-            document.getElementById('main-scroll-view').style.display = 'none';
-            const iso = document.getElementById('isolated-container');
-            if (type !== 'none') iso.classList.add('active');
-            setActiveNav(type === 'writeups' ? 'writeups' : '');
-            window.scrollTo({ top: 0 });
-            const content = document.getElementById('isolated-content');
-
-            if (type === 'projects') {
-                content.innerHTML = `
-                    <div class="flex items-center gap-3 mb-8"><i data-lucide="cpu" class="text-lime w-8 h-8"></i><h2 class="text-3xl font-bold text-white">Security Tools & Projects</h2></div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        ${(configData.projects || []).map(p => `
-                            <div class="glass-card p-6 rounded-xl border border-charcoal hover:border-violet transition-colors shadow-lg">
-                                <span class="text-violet text-xs font-bold uppercase tracking-wider mb-2 block">${escapeHtml(p.type)}</span>
-                                <h3 class="text-2xl font-bold text-white mb-3">${escapeHtml(p.title)}</h3>
-                                <p class="text-bluegray mb-5 text-sm leading-relaxed">${escapeHtml(p.description || 'Details coming soon.')}</p>
-                                <div class="flex flex-wrap gap-2 mb-6">${(p.tech || []).map(t => `<span class="text-[10px] font-mono px-2 py-1 bg-obsidian border border-outerspace rounded text-lightgray">${escapeHtml(t)}</span>`).join('')}</div>
-                                <div class="flex gap-4">
-                                    ${p.markdownFile ? `<a href="#report=${encodeURIComponent(p.markdownFile)}" class="text-sm font-mono text-lime flex items-center gap-1 hover:underline"><i data-lucide="book-open" class="w-4 h-4"></i> Read Details</a>` : ''}
-                                    ${p.github ? `<a href="${escapeHtml(p.github)}" target="_blank" rel="noopener noreferrer" class="text-sm font-mono text-white flex items-center gap-1 hover:text-violet">Source</a>` : '<span class="text-xs font-mono text-outerspace">In development</span>'}
-                                </div>
-                            </div>
-                        `).join('')}
-                    </div>`;
-                lucide.createIcons();
-            } else if (type === 'writeups') {
-                const platforms = ['All', ...new Set((configData.writeups || []).map(w => w.platform || 'Blog'))];
-                let selectedPlat = 'All';
-                content.innerHTML = `
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
-                        <div class="flex items-center gap-3"><i data-lucide="book-open" class="text-lime w-8 h-8"></i><h2 class="text-3xl font-bold text-white">Research & Writeups</h2></div>
-                        <input id="blog-filter" type="search" placeholder="Search writeups..." class="px-4 py-2 rounded-lg bg-obsidian border border-outerspace text-sm text-white focus:outline-none focus:border-lime w-full sm:w-64" />
-                    </div>
-                    <div id="blog-plat-pills" class="flex flex-wrap gap-2 mb-6">
-                        ${platforms.map(p => `<button type="button" data-plat="${escapeHtml(p)}" class="blog-plat-btn px-3 py-1 rounded-full font-mono text-xs border transition-colors ${p === 'All' ? 'border-lime bg-lime/15 text-lime' : 'border-outerspace text-bluegray hover:text-white'}">${escapeHtml(p)}</button>`).join('')}
-                    </div>
-                    <div id="writeups-list" class="space-y-5"></div>`;
-                const renderWriteups = (q = '') => {
-                    const list = (configData.writeups || []).filter(w =>
-                        (selectedPlat === 'All' || (w.platform || 'Blog') === selectedPlat) &&
-                        (!q || `${w.title} ${w.summary || ''} ${w.platform || ''}`.toLowerCase().includes(q.toLowerCase()))
-                    );
-                    document.getElementById('writeups-list').innerHTML = list.length ? list.map(w => `
-                        <a href="#report=${encodeURIComponent(w.markdownFile)}" class="block w-full text-left glass-card p-6 rounded-xl border border-charcoal hover:border-lime transition-all shadow-lg group">
-                            <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-2 mb-2">
-                                <h3 class="text-xl font-bold text-white group-hover:text-lime transition-all">${escapeHtml(w.title)}</h3>
-                                <span class="text-xs font-mono text-violet whitespace-nowrap">${escapeHtml(w.date)}</span>
-                            </div>
-                            <span class="text-[10px] font-bold text-bluegray uppercase tracking-widest mb-3 block">${escapeHtml(w.platform)}</span>
-                            <p class="text-lightgray text-sm leading-relaxed mb-4">${escapeHtml(w.summary)}</p>
-                            <span class="text-lime text-xs font-mono inline-flex items-center gap-1">cat report.md <i data-lucide="corner-down-right" class="w-3 h-3"></i></span>
-                        </a>
-                    `).join('') : '<div class="glass-card p-6 rounded-xl text-bluegray text-sm">No matching writeups found.</div>';
-                    lucide.createIcons();
-                };
-                renderWriteups();
-                document.getElementById('blog-filter').addEventListener('input', e => renderWriteups(e.target.value));
-                document.querySelectorAll('.blog-plat-btn').forEach(btn => btn.addEventListener('click', () => {
-                    selectedPlat = btn.dataset.plat;
-                    document.querySelectorAll('.blog-plat-btn').forEach(b => {
-                        const on = b.dataset.plat === selectedPlat;
-                        b.className = `blog-plat-btn px-3 py-1 rounded-full font-mono text-xs border transition-colors ${on ? 'border-lime bg-lime/15 text-lime' : 'border-outerspace text-bluegray hover:text-white'}`;
-                    });
-                    renderWriteups(document.getElementById('blog-filter').value);
-                }));
-            }
-        }
-
-        function closeIsolatedViews() {
-            document.getElementById('isolated-container').classList.remove('active');
-            document.getElementById('main-scroll-view').style.display = 'block';
-        }
-
-        async function loadMarkdown(filePath) {
-            const reader = document.getElementById('markdown-reader');
-            const content = document.getElementById('markdown-content');
-            const progress = document.getElementById('reader-progress');
-            if (progress) progress.style.width = '0%';
-            content.innerHTML = `<div class="text-center text-lime animate-pulse font-mono">Fetching data...</div>`;
-            reader.classList.add('active');
-            const copyBtn = document.getElementById('copy-report-link');
-            copyBtn.onclick = () => {
-                navigator.clipboard?.writeText(window.location.href).catch(() => {});
-                const prev = copyBtn.innerHTML;
-                copyBtn.textContent = 'Copied!';
-                setTimeout(() => { copyBtn.innerHTML = prev; }, 1500);
-            };
-            reader.addEventListener('scroll', () => {
-                const max = reader.scrollHeight - reader.clientHeight;
-                if (progress) progress.style.width = (max > 0 ? Math.min(100, (reader.scrollTop / max) * 100) : 0) + '%';
-            }, { passive: true });
-            try {
-                const response = await fetch(filePath);
-                if (!response.ok) throw new Error();
-                const text = (await response.text()).trim();
-                content.innerHTML = text ? sanitizeHtml(marked.parse(text)) : '<p class="text-bluegray font-mono">Documentation coming soon.</p>';
-                content.querySelectorAll('pre').forEach(pre => {
-                    pre.classList.add('relative', 'group');
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.textContent = 'Copy';
-                    btn.className = 'absolute top-2 right-2 px-2 py-1 rounded text-[10px] font-mono bg-obsidian/90 border border-outerspace text-lightgray hover:border-lime hover:text-lime opacity-80 group-hover:opacity-100 transition-opacity';
-                    btn.onclick = () => {
-                        navigator.clipboard?.writeText(pre.querySelector('code')?.textContent || pre.textContent).catch(() => {});
-                        btn.textContent = 'Copied!';
-                        setTimeout(() => { btn.textContent = 'Copy'; }, 1400);
-                    };
-                    pre.appendChild(btn);
-                });
-            } catch {
-                content.innerHTML = `<h2 class="text-red-500">Error</h2><p>Could not fetch <code>${escapeHtml(filePath)}</code>.</p>`;
-            }
-        }
-
-        function closeReader() {
-            document.getElementById('markdown-reader').classList.remove('active');
-        }
-
         function setupScrollObservers() {
             const sections = [...document.querySelectorAll('main section')];
             const updateNavSpy = () => {
-                if (document.getElementById('main-scroll-view').style.display === 'none') return;
                 const vh = window.innerHeight || 800;
-                const center = vh * 0.45;
                 let current = sections[0]?.id || 'main';
-                let bestDist = Infinity;
 
                 for (const sec of sections) {
                     const rect = sec.getBoundingClientRect();
                     if (rect.top <= 180) current = sec.id;
-                    const secCenter = rect.top + Math.min(rect.height, vh * 0.6) * 0.5;
-                    const dist = Math.abs(secCenter - center);
-                    if (dist < bestDist) { bestDist = dist; }
                 }
                 if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
                     current = sections[sections.length - 1]?.id || current;

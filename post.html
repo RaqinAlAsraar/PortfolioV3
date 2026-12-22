@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Article Reader — Raqin Al-Asraar</title>
     <link rel="icon" href="favicon.ico" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C6FF33' stroke-width='2'><path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/></svg>">
     <link rel="alternate" type="application/rss+xml" title="Raqin Al-Asraar Blog RSS" href="feed.xml">
     <meta name="description" content="Security research writeup and technical advisory by Ali Abbas Haidar (Raqin Al-Asraar).">
     <meta name="robots" content="index, follow, max-image-preview:large">
@@ -125,8 +124,9 @@
         async function init() {
             await syncThemeFromMainConfig();
             const params = new URLSearchParams(location.search);
-            const file = params.get('file') || '';
-            const isProj = params.get('type') === 'project';
+            const ctx = window.__POST_CTX__ || {};
+            const file = params.get('file') || ctx.file || '';
+            const isProj = (params.get('type') || ctx.type) === 'project';
 
             const parentLink = document.getElementById('crumb-parent');
             parentLink.href = isProj ? 'projects.html' : 'blog.html';
@@ -175,7 +175,7 @@
 
                 const bodyEl = document.getElementById('article-body');
                 if (entry?.thumbnail) {
-                    bodyEl.insertAdjacentHTML('beforebegin', `<div class="mb-8 overflow-hidden rounded-2xl border border-charcoal bg-obsidian flex justify-center"><img src="${escapeHtml(entry.thumbnail)}" alt="${escapeHtml(title)}" class="w-full max-h-[380px] object-contain" /></div>`);
+                    bodyEl.insertAdjacentHTML('beforebegin', `<div class="mb-8 overflow-hidden rounded-2xl border border-charcoal bg-obsidian aspect-video"><img src="${escapeHtml(entry.thumbnail)}" alt="${escapeHtml(title)}" class="w-full h-full object-cover object-center block" onerror="this.parentElement.style.display='none'" /></div>`);
                 }
                 const mdWithoutDupH1 = rawMd.replace(/^#\s+[^\n]+\n+/, '');
                 bodyEl.innerHTML = sanitizeHtml(marked.parse(mdWithoutDupH1));

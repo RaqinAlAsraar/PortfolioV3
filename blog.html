@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Research &amp; Writeups — Raqin Al-Asraar</title>
     <link rel="icon" href="favicon.ico" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C6FF33' stroke-width='2'><path d='M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'/></svg>">
     <link rel="alternate" type="application/rss+xml" title="Raqin Al-Asraar Blog RSS" href="feed.xml">
     <meta name="description" content="Cybersecurity writeups, bug bounty case studies, and AppSec research by Ali Abbas Haidar (Raqin Al-Asraar).">
     <meta name="robots" content="index, follow, max-image-preview:large">
@@ -134,10 +133,6 @@
                             <option value="oldest">Oldest first</option>
                             <option value="title">Title A–Z</option>
                         </select>
-                        <div class="inline-flex p-1 rounded-lg bg-obsidian border border-outerspace/70">
-                            <button type="button" id="view-grid" title="Grid View" class="p-1.5 rounded bg-charcoal text-lime"><i data-lucide="layout-grid" class="w-4 h-4"></i></button>
-                            <button type="button" id="view-list" title="List View" class="p-1.5 rounded text-bluegray hover:text-white"><i data-lucide="list" class="w-4 h-4"></i></button>
-                        </div>
                     </div>
                 </div>
 
@@ -198,7 +193,7 @@
         let perPage = 6;
         let showThumbnails = true;
 
-        const postHref = (file) => `post.html?file=${encodeURIComponent(file)}`;
+        const postHref = (file) => file ? `posts/${file.split('/').pop().replace(/\.md$/i, '.html')}` : 'blog.html';
 
         function renderFeatured(posts) {
             const wrap = document.getElementById('featured-wrap');
@@ -358,14 +353,6 @@
 
             document.getElementById('search-input').addEventListener('input', e => { query = e.target.value; currentPage = 1; renderFeatured(allPosts); renderPosts(); });
             document.getElementById('sort-select').addEventListener('change', e => { sortMode = e.target.value; renderPosts(); });
-            const gridBtn = document.getElementById('view-grid');
-            const listBtn = document.getElementById('view-list');
-            const syncViewBtns = () => {
-                gridBtn.className = `p-1.5 rounded ${viewMode === 'grid' ? 'bg-charcoal text-lime' : 'text-bluegray hover:text-white'}`;
-                listBtn.className = `p-1.5 rounded ${viewMode === 'list' ? 'bg-charcoal text-lime' : 'text-bluegray hover:text-white'}`;
-            };
-            gridBtn.addEventListener('click', () => { viewMode = 'grid'; syncViewBtns(); renderPosts(); });
-            listBtn.addEventListener('click', () => { viewMode = 'list'; syncViewBtns(); renderPosts(); });
 
             renderFeatured(allPosts);
             renderPosts();

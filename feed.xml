@@ -6,15 +6,15 @@
     <description>Research notes, technical writeups, and practical security engineering.</description>
     <item>
       <title>How I Hacked a Website to Get Unlimited Credits</title>
-      <link>https://raqinalasraar.com/post.html?file=writeups%2FHow-I-Hacked-A-Website-To-Get-Unlimited-Credits.md</link>
-      <guid>https://raqinalasraar.com/post.html?file=writeups%2FHow-I-Hacked-A-Website-To-Get-Unlimited-Credits.md</guid>
+      <link>https://raqinalasraar.com/posts/How-I-Hacked-A-Website-To-Get-Unlimited-Credits.html</link>
+      <guid>https://raqinalasraar.com/posts/How-I-Hacked-A-Website-To-Get-Unlimited-Credits.html</guid>
       <pubDate>2026-08-09</pubDate>
       <description>A walkthrough of how I discovered a race condition in a referral system that allowed manipulating credit balances — my first writeup.</description>
     </item>
     <item>
       <title>How I Dicovered My First (and Easiest) XSS</title>
-      <link>https://raqinalasraar.com/post.html?file=writeups%2FHow-I-Discovered-My-First-and-Easiest-XSS.md</link>
-      <guid>https://raqinalasraar.com/post.html?file=writeups%2FHow-I-Discovered-My-First-and-Easiest-XSS.md</guid>
+      <link>https://raqinalasraar.com/posts/How-I-Discovered-My-First-and-Easiest-XSS.html</link>
+      <guid>https://raqinalasraar.com/posts/How-I-Discovered-My-First-and-Easiest-XSS.html</guid>
       <pubDate>2026-12-21</pubDate>
       <description>A walkthrough of discovering my first XSS and understanding website behaviour to build a working payload.</description>
     </item>

@@ -6,6 +6,7 @@ on:
     paths:
       - 'writeups/**'
       - 'projects/**'
+      - 'post.html'
       - 'config/blog-config.txt'
       - 'config/projects-config.txt'
       - 'config/config.txt'
@@ -54,6 +55,70 @@ jobs:
           const posts = blogCfg.posts || [];
           const projects = projCfg.projects || [];
 
+          const postSlug = (mf) => String(mf || '').split('/').pop().replace(/\.md$/i, '') + '.html';
+
+          // 0. Static per-article share pages (posts/<slug>.html) for WhatsApp/LinkedIn/X/Discord crawlers
+          fs.mkdirSync('posts', { recursive: true });
+          const postTpl = fs.readFileSync('post.html', 'utf8');
+          const expectedPostFiles = new Set();
+
+          for (const p of posts) {
+            const mf = p.markdownFile || '';
+            if (!mf) continue;
+            const slugFile = postSlug(mf);
+            expectedPostFiles.add(slugFile);
+            const pageUrl = `${BASE_URL}/posts/${slugFile}`;
+            const title = p.title || 'Writeup';
+            const fullTitle = `${title} — Raqin Al-Asraar`;
+            const desc = p.summary || `${title} — Technical writeup by Ali Abbas Haidar (Raqin Al-Asraar).`;
+            const rawThumb = p.thumbnail || '';
+            const ogImg = rawThumb
+              ? (/^https?:\/\//i.test(rawThumb) ? rawThumb : `${BASE_URL}/${rawThumb.replace(/^\/+/, '')}`)
+              : `${BASE_URL}/favicon.ico`;
+            const schemaJson = JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'TechArticle',
+              headline: title,
+              description: desc,
+              datePublished: p.date || nowIso,
+              keywords: (p.tags || []).join(', '),
+              image: ogImg,
+              mainEntityOfPage: pageUrl,
+              author: { '@type': 'Person', name: 'Ali Abbas Haidar', alternateName: 'Raqin Al-Asraar', url: `${BASE_URL}/` },
+            }).replace(/<\/script/gi, '<\\/script');
+
+            const metaBlock =
+              `    <base href="/">\n` +
+              `    <link rel="canonical" href="${escXml(pageUrl)}">\n` +
+              `    <meta property="og:type" content="article">\n` +
+              `    <meta property="og:site_name" content="Raqin Al-Asraar">\n` +
+              `    <meta property="og:title" content="${escXml(title)}">\n` +
+              `    <meta property="og:description" content="${escXml(desc)}">\n` +
+              `    <meta property="og:url" content="${escXml(pageUrl)}">\n` +
+              `    <meta property="og:image" content="${escXml(ogImg)}">\n` +
+              (p.date ? `    <meta property="article:published_time" content="${escXml(p.date)}">\n` : '') +
+              `    <meta name="twitter:card" content="summary_large_image">\n` +
+              `    <meta name="twitter:title" content="${escXml(title)}">\n` +
+              `    <meta name="twitter:description" content="${escXml(desc)}">\n` +
+              `    <meta name="twitter:image" content="${escXml(ogImg)}">\n` +
+              `    <script type="application/ld+json" id="seo-schema-primary">${schemaJson}</script>\n`;
+
+            let outHtml = postTpl
+              .replace(/<title>[\s\S]*?<\/title>/i, `<title>${escXml(fullTitle)}</title>`)
+              .replace(/<meta\s+name="description"\s+content="[^"]*"\s*>/i, `<meta name="description" content="${escXml(desc)}">`)
+              .replace(/<\/head>/i, `${metaBlock}</head>`)
+              .replace(/<script\s+type="module">/i, `<script>window.__POST_CTX__=${JSON.stringify({ file: mf, type: 'blog' })};</script>\n    <script type="module">`);
+
+            fs.writeFileSync(`posts/${slugFile}`, outHtml);
+          }
+
+          // Remove stale generated post files if a writeup was deleted
+          for (const existing of fs.readdirSync('posts')) {
+            if (existing.endsWith('.html') && !expectedPostFiles.has(existing)) {
+              fs.unlinkSync(`posts/${existing}`);
+            }
+          }
+
           // 1. sitemap.xml
           const urls = [
             [`${BASE_URL}/`, nowIso, 'weekly', '1.0'],
@@ -64,7 +129,7 @@ jobs:
             const mf = p.markdownFile || '';
             if (mf) {
               const dt = p.date || nowIso;
-              urls.push([`${BASE_URL}/post.html?file=${encodeURIComponent(mf)}`, dt, 'monthly', '0.85']);
+              urls.push([`${BASE_URL}/posts/${postSlug(mf)}`, dt, 'monthly', '0.85']);
               urls.push([`${BASE_URL}/${mf}`, dt, 'monthly', '0.7']);
             }
           }
@@ -88,7 +153,7 @@ jobs:
           // 2. feed.xml (RSS 2.0)
           const rssItems = posts.map((p) => {
             const mf = p.markdownFile || '';
-            const link = `${BASE_URL}/post.html?file=${encodeURIComponent(mf)}`;
+            const link = `${BASE_URL}/posts/${postSlug(mf)}`;
             return (
               `    <item>\n` +
               `      <title>${escXml(p.title || 'Writeup')}</title>\n` +
@@ -122,17 +187,17 @@ jobs:
             '## Writeups & Advisories (Raw Markdown + Reader Links)',
             ...posts.map((p) => {
               const mf = p.markdownFile || '';
-              return `- [${p.title || mf}](${BASE_URL}/post.html?file=${encodeURIComponent(mf)}) ([Raw Markdown](${BASE_URL}/${mf})): ${p.summary || ''}`;
+              return `- [${p.title || mf}](${BASE_URL}/posts/${postSlug(mf)}) ([Raw Markdown](${BASE_URL}/${mf})): ${p.summary || ''}`;
             }),
             '',
           ];
           fs.writeFileSync('llms.txt', llmsLines.join('\n'));
-          console.log(`Generated sitemap.xml (${urls.length} URLs), feed.xml (${posts.length} items), llms.txt`);
+          console.log(`Generated ${expectedPostFiles.size} post pages, sitemap.xml (${urls.length} URLs), feed.xml (${posts.length} items), llms.txt`);
           EOF
       - name: Commit updated SEO files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add sitemap.xml feed.xml llms.txt
+          git add sitemap.xml feed.xml llms.txt posts
           git diff --staged --quiet || git commit -m "chore(seo): sync sitemap, feed, and llms.txt"
           git push
