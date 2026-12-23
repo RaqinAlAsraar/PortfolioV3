@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>How I Hacked a Website to Get Unlimited Credits — Raqin Al-Asraar</title>
-    <link rel="icon" href="favicon.ico" sizes="any">
-    <link rel="alternate" type="application/rss+xml" title="Raqin Al-Asraar Blog RSS" href="feed.xml">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="alternate" type="application/rss+xml" title="Raqin Al-Asraar Blog RSS" href="../feed.xml">
     <meta name="description" content="A walkthrough of how I discovered a race condition in a referral system that allowed manipulating credit balances — my first writeup.">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="theme-color" content="#151315">
@@ -13,6 +13,8 @@
     <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://i.pinimg.com" crossorigin>
+    <link rel="dns-prefetch" href="https://i.pinimg.com">
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
@@ -53,34 +55,33 @@
         article h2, article h3 { scroll-margin-top: 88px; }
         article code { overflow-wrap: anywhere; word-break: break-word; }
     </style>
-    <base href="/">
     <link rel="canonical" href="https://raqinalasraar.com/posts/How-I-Hacked-A-Website-To-Get-Unlimited-Credits.html">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Raqin Al-Asraar">
     <meta property="og:title" content="How I Hacked a Website to Get Unlimited Credits">
     <meta property="og:description" content="A walkthrough of how I discovered a race condition in a referral system that allowed manipulating credit balances — my first writeup.">
     <meta property="og:url" content="https://raqinalasraar.com/posts/How-I-Hacked-A-Website-To-Get-Unlimited-Credits.html">
-    <meta property="og:image" content="https://i.pinimg.com/736x/cc/45/1d/cc451df4f04ae2c39684deca360120e9.jpg">
+    <meta property="og:image" content="https://i.pinimg.com/originals/db/ab/2f/dbab2f3be06e768e77a85f175e577955.gif">
     <meta property="article:published_time" content="2026-08-09">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="How I Hacked a Website to Get Unlimited Credits">
     <meta name="twitter:description" content="A walkthrough of how I discovered a race condition in a referral system that allowed manipulating credit balances — my first writeup.">
-    <meta name="twitter:image" content="https://i.pinimg.com/736x/cc/45/1d/cc451df4f04ae2c39684deca360120e9.jpg">
-    <script type="application/ld+json" id="seo-schema-primary">{"@context":"https://schema.org","@type":"TechArticle","headline":"How I Hacked a Website to Get Unlimited Credits","description":"A walkthrough of how I discovered a race condition in a referral system that allowed manipulating credit balances — my first writeup.","datePublished":"2026-08-09","keywords":"race-condition, business-logic, vdp","image":"https://i.pinimg.com/736x/cc/45/1d/cc451df4f04ae2c39684deca360120e9.jpg","mainEntityOfPage":"https://raqinalasraar.com/posts/How-I-Hacked-A-Website-To-Get-Unlimited-Credits.html","author":{"@type":"Person","name":"Ali Abbas Haidar","alternateName":"Raqin Al-Asraar","url":"https://raqinalasraar.com/"}}</script>
+    <meta name="twitter:image" content="https://i.pinimg.com/originals/db/ab/2f/dbab2f3be06e768e77a85f175e577955.gif">
+    <script type="application/ld+json" id="seo-schema-primary">{"@context":"https://schema.org","@type":"TechArticle","headline":"How I Hacked a Website to Get Unlimited Credits","description":"A walkthrough of how I discovered a race condition in a referral system that allowed manipulating credit balances — my first writeup.","datePublished":"2026-08-09","keywords":"race-condition, business-logic, vdp","image":"https://i.pinimg.com/originals/db/ab/2f/dbab2f3be06e768e77a85f175e577955.gif","mainEntityOfPage":"https://raqinalasraar.com/posts/How-I-Hacked-A-Website-To-Get-Unlimited-Credits.html","author":{"@type":"Person","name":"Ali Abbas Haidar","alternateName":"Raqin Al-Asraar","url":"https://raqinalasraar.com/"}}</script>
 </head>
 <body class="bg-obsidian text-lightgray font-sans antialiased min-h-[100dvh] flex flex-col">
     <div id="progress-bar" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-violet to-lime z-50 transition-[width] duration-75" style="width:0%"></div>
 
     <nav class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-charcoal/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-            <a href="index.html" class="flex items-center gap-2 shrink-0 whitespace-nowrap">
+            <a href="../index.html" class="flex items-center gap-2 shrink-0 whitespace-nowrap">
                 <svg class="w-5 h-5 text-lime shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9.5 10l2.5 2-2.5 2M13 14h2"/></svg>
                 <span class="text-white font-display font-bold text-base sm:text-lg tracking-tight">Raqin<span class="text-violet">.</span>Al-Asraar</span>
             </a>
             <div class="flex items-center gap-4 sm:gap-5 text-xs sm:text-sm font-mono shrink-0">
-                <a href="index.html" class="text-bluegray hover:text-white">Home</a>
-                <a id="nav-blog" href="blog.html" class="text-lime font-semibold">Blog</a>
-                <a id="nav-proj" href="projects.html" class="text-bluegray hover:text-white">Projects</a>
+                <a href="../index.html" class="text-bluegray hover:text-white">Home</a>
+                <a id="nav-blog" href="../blog.html" class="text-lime font-semibold">Blog</a>
+                <a id="nav-proj" href="../projects.html" class="text-bluegray hover:text-white">Projects</a>
             </div>
         </div>
     </nav>
@@ -89,8 +90,8 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div id="main-col" class="lg:col-span-9 min-w-0">
                 <div class="text-xs font-mono text-bluegray mb-4 flex items-center gap-2">
-                    <a href="index.html" class="hover:text-lime">Home</a> /
-                    <a id="crumb-parent" href="blog.html" class="hover:text-lime">Blog</a> /
+                    <a href="../index.html" class="hover:text-lime">Home</a> /
+                    <a id="crumb-parent" href="../blog.html" class="hover:text-lime">Blog</a> /
                     <span id="crumb-leaf" class="text-lightgray truncate">Article</span>
                 </div>
 
@@ -131,20 +132,21 @@
 
     <script>window.__POST_CTX__={"file":"writeups/How-I-Hacked-A-Website-To-Get-Unlimited-Credits.md","type":"blog"};</script>
     <script type="module">
-        import { escapeHtml, fetchCommentConfig, formatDate, sanitizeHtml, syncThemeFromMainConfig } from './js/site-common.js';
-        import { runSeoEngine } from './js/seo-engine.js';
-        import { initPreloader } from './js/preloader.js?v=2';
+        import { escapeHtml, fetchCommentConfig, formatDate, sanitizeHtml, syncThemeFromMainConfig } from '../js/site-common.js';
+        import { runSeoEngine } from '../js/seo-engine.js';
+        import { initPreloader } from '../js/preloader.js?v=2';
         initPreloader();
 
         async function init() {
             await syncThemeFromMainConfig();
+            const ROOT = location.pathname.includes('/posts/') ? '../' : '';
             const params = new URLSearchParams(location.search);
             const ctx = window.__POST_CTX__ || {};
             const file = params.get('file') || ctx.file || '';
             const isProj = (params.get('type') || ctx.type) === 'project';
 
             const parentLink = document.getElementById('crumb-parent');
-            parentLink.href = isProj ? 'projects.html' : 'blog.html';
+            parentLink.href = ROOT + (isProj ? 'projects.html' : 'blog.html');
             parentLink.textContent = isProj ? 'Projects' : 'Blog';
             document.getElementById('crumb-leaf').textContent = isProj ? 'Project' : 'Article';
             if (isProj) {
@@ -162,7 +164,7 @@
             const entry = idx >= 0 ? list[idx] : null;
 
             try {
-                const res = await fetch(file, { cache: 'no-store' });
+                const res = await fetch(ROOT + file, { cache: 'no-store' });
                 if (!res.ok) throw new Error();
                 const rawMd = await res.text();
                 const words = rawMd.replace(/```[\s\S]*?```/g, ' ').trim().split(/\s+/).filter(Boolean).length;
@@ -190,7 +192,7 @@
 
                 const bodyEl = document.getElementById('article-body');
                 if (entry?.thumbnail) {
-                    bodyEl.insertAdjacentHTML('beforebegin', `<div class="mb-8 overflow-hidden rounded-2xl border border-charcoal bg-obsidian aspect-video"><img src="${escapeHtml(entry.thumbnail)}" alt="${escapeHtml(title)}" class="w-full h-full object-cover object-center block" onerror="this.parentElement.style.display='none'" /></div>`);
+                    bodyEl.insertAdjacentHTML('beforebegin', `<div class="mb-8 overflow-hidden rounded-2xl border border-charcoal bg-obsidian aspect-video"><img src="${escapeHtml(entry.thumbnail)}" alt="${escapeHtml(title)}" class="w-full h-full object-cover object-center block" loading="eager" fetchpriority="high" decoding="async" onerror="this.parentElement.style.display='none'" /></div>`);
                 }
                 const mdWithoutDupH1 = rawMd.replace(/^#\s+[^\n]+\n+/, '');
                 bodyEl.innerHTML = sanitizeHtml(marked.parse(mdWithoutDupH1));
@@ -217,6 +219,19 @@
                 if (headings.length) {
                     document.getElementById('desktop-toc').innerHTML = tocHtml;
                     document.getElementById('mobile-toc-list').innerHTML = tocHtml;
+                    document.querySelectorAll('.toc-link').forEach(link => {
+                        link.addEventListener('click', (e) => {
+                            const id = link.getAttribute('href').slice(1);
+                            const target = document.getElementById(id);
+                            if (target) {
+                                e.preventDefault();
+                                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                history.replaceState(null, '', `#${id}`);
+                                const mToc = document.getElementById('mobile-toc');
+                                if (mToc) mToc.open = false;
+                            }
+                        });
+                    });
                 } else {
                     document.getElementById('mobile-toc').style.display = 'none';
                     document.getElementById('toc-aside').style.display = 'none';
@@ -243,12 +258,24 @@
                 lb.addEventListener('click', (e) => { if (e.target === lb || e.target.id === 'lb-close') lb.close(); });
                 document.getElementById('lb-close')?.addEventListener('click', () => lb.close());
 
-                // Prev / Next
-                if (!isProj && idx >= 0 && list.length > 1) {
-                    const prev = list[idx - 1], next = list[idx + 1];
-                    document.getElementById('prev-next').innerHTML = `
-                        ${prev ? `<a href="post.html?file=${encodeURIComponent(prev.markdownFile)}" class="glass-card p-4 rounded-xl hover:border-lime"><div class="text-[11px] font-mono text-bluegray mb-1">← Previous</div><div class="font-bold text-white">${escapeHtml(prev.title)}</div></a>` : '<div></div>'}
-                        ${next ? `<a href="post.html?file=${encodeURIComponent(next.markdownFile)}" class="glass-card p-4 rounded-xl hover:border-lime text-right"><div class="text-[11px] font-mono text-bluegray mb-1">Next →</div><div class="font-bold text-white">${escapeHtml(next.title)}</div></a>` : '<div></div>'}
+                // Read More: 3 random writeup titles (links, not buttons)
+                if (!isProj && list.length > 1) {
+                    const others = list.filter(x => x.markdownFile !== file);
+                    for (let i = others.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [others[i], others[j]] = [others[j], others[i]];
+                    }
+                    const picks = others.slice(0, 3);
+                    const rm = document.getElementById('prev-next');
+                    rm.className = 'mt-12 pt-8 border-t border-charcoal/80';
+                    rm.innerHTML = `
+                        <div class="text-xs font-mono uppercase tracking-widest text-lime mb-4">Read More</div>
+                        <ul class="space-y-3">
+                            ${picks.map(p => {
+                                const slugHref = `${ROOT}posts/${String(p.markdownFile || '').split('/').pop().replace(/\.md$/i, '.html')}`;
+                                return `<li><a href="${escapeHtml(slugHref)}" class="group inline-flex items-baseline gap-2.5 text-base font-medium text-white hover:text-lime transition-colors"><span class="text-violet font-mono text-xs">&gt;</span><span>${escapeHtml(p.title)}</span></a></li>`;
+                            }).join('')}
+                        </ul>
                     `;
                 }
             } catch {

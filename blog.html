@@ -11,6 +11,8 @@
     <meta name="theme-color" content="#151315">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://i.pinimg.com" crossorigin>
+    <link rel="dns-prefetch" href="https://i.pinimg.com">
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
@@ -205,7 +207,7 @@
             const fit = feat.thumbnailFit === 'contain' ? 'object-contain' : 'object-cover';
             const thumbHtml = (showThumbnails && feat.thumbnail) ? `
                 <div class="lg:col-span-5 overflow-hidden rounded-xl border border-charcoal bg-obsidian aspect-video">
-                    <img src="${escapeHtml(feat.thumbnail)}" alt="${escapeHtml(feat.title)}" class="w-full h-full ${fit} group-hover:scale-[1.03] transition-transform duration-300" loading="lazy" onerror="this.parentElement.style.display='none'" />
+                    <img src="${escapeHtml(feat.thumbnail)}" alt="${escapeHtml(feat.title)}" class="w-full h-full ${fit} group-hover:scale-[1.02] transition-transform duration-300" loading="eager" fetchpriority="high" decoding="async" onerror="this.parentElement.style.display='none'" />
                 </div>` : '';
             wrap.innerHTML = `
                 <a href="${postHref(feat.markdownFile)}" class="block dossier-card overflow-hidden group">
@@ -238,9 +240,9 @@
                 const hay = `${p.title} ${p.summary || ''} ${p.category || ''} ${(p.tags || []).join(' ')}`.toLowerCase();
                 return catMatch && tagMatch && (!q || hay.includes(q));
             }).sort((a, b) => {
-                if (sortMode === 'oldest') return String(a.date).localeCompare(String(b.date));
+                if (sortMode === 'oldest') return String(a.date).localeCompare(String(b.date)) || (b._idx - a._idx);
                 if (sortMode === 'title') return String(a.title).localeCompare(String(b.title));
-                return String(b.date).localeCompare(String(a.date));
+                return String(b.date).localeCompare(String(a.date)) || (a._idx - b._idx);
             });
 
             const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
@@ -258,7 +260,7 @@
                     const num = String((currentPage - 1) * perPage + idx + 1).padStart(2, '0');
                     const fit = p.thumbnailFit === 'contain' ? 'object-contain' : 'object-cover';
                     const media = (showThumbnails && p.thumbnail)
-                        ? `<div class="overflow-hidden bg-obsidian border-b ${isList ? 'sm:border-b-0 sm:border-r sm:w-48 shrink-0' : ''} border-charcoal aspect-video"><img src="${escapeHtml(p.thumbnail)}" alt="${escapeHtml(p.title)}" class="w-full h-full ${fit} group-hover:scale-[1.03] transition-transform duration-300" loading="lazy" onerror="this.parentElement.style.display='none'" /></div>`
+                        ? `<div class="overflow-hidden bg-obsidian border-b ${isList ? 'sm:border-b-0 sm:border-r sm:w-48 shrink-0' : ''} border-charcoal aspect-video"><img src="${escapeHtml(p.thumbnail)}" alt="${escapeHtml(p.title)}" class="w-full h-full ${fit} group-hover:scale-[1.02] transition-transform duration-300" loading="eager" decoding="async" onerror="this.parentElement.style.display='none'" /></div>`
                         : '';
                     return `
                     <a href="${postHref(p.markdownFile)}" class="dossier-card overflow-hidden flex flex-col group">
@@ -300,8 +302,9 @@
             perPage = cfg.postsPerPage || 6;
             showThumbnails = cfg.showThumbnails !== false;
 
-            allPosts = await Promise.all((cfg.posts || []).map(async p => ({
+            allPosts = await Promise.all((cfg.posts || []).map(async (p, idx) => ({
                 ...p,
+                _idx: idx,
                 readInfo: await estimatePostReadTime(p.markdownFile)
             })));
 

@@ -88,7 +88,6 @@ jobs:
             }).replace(/<\/script/gi, '<\\/script');
 
             const metaBlock =
-              `    <base href="/">\n` +
               `    <link rel="canonical" href="${escXml(pageUrl)}">\n` +
               `    <meta property="og:type" content="article">\n` +
               `    <meta property="og:site_name" content="Raqin Al-Asraar">\n` +
@@ -106,6 +105,10 @@ jobs:
             let outHtml = postTpl
               .replace(/<title>[\s\S]*?<\/title>/i, `<title>${escXml(fullTitle)}</title>`)
               .replace(/<meta\s+name="description"\s+content="[^"]*"\s*>/i, `<meta name="description" content="${escXml(desc)}">`)
+              .replace(/href="favicon\.ico"/gi, 'href="../favicon.ico"')
+              .replace(/href="feed\.xml"/gi, 'href="../feed.xml"')
+              .replace(/href="(index\.html|blog\.html|projects\.html)"/gi, 'href="../$1"')
+              .replace(/from '\.\/js\//g, "from '../js/")
               .replace(/<\/head>/i, `${metaBlock}</head>`)
               .replace(/<script\s+type="module">/i, `<script>window.__POST_CTX__=${JSON.stringify({ file: mf, type: 'blog' })};</script>\n    <script type="module">`);
 

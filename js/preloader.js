@@ -16,7 +16,8 @@ function stripJsonComments(raw) {
 
 async function readPreloaderConfig() {
     try {
-        const res = await fetch('config/config.txt', { cache: 'no-store' });
+        const prefix = location.pathname.includes('/posts/') ? '../' : '';
+        const res = await fetch(`${prefix}config/config.txt`, { cache: 'no-store' });
         if (!res.ok) return { enabled: true, mode: 'always', theme: 'cyber' };
         const cfg = JSON.parse(stripJsonComments(await res.text()));
         const enabled = cfg?.features?.preloader !== false;

@@ -19,6 +19,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://raqinalasraar.com/posts/Account-Creation-Email-Verification-Bypass-via-Supabase-mailer_autoconfirm.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://raqinalasraar.com/writeups/Account-Creation-Email-Verification-Bypass-via-Supabase-mailer_autoconfirm.md</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://raqinalasraar.com/posts/Stored-XSS-via-Profile-Avatar-Fallback-Leading-to-Account-Takeover.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -27,18 +39,6 @@
   <url>
     <loc>https://raqinalasraar.com/writeups/Stored-XSS-via-Profile-Avatar-Fallback-Leading-to-Account-Takeover.md</loc>
     <lastmod>2026-12-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://raqinalasraar.com/posts/How-I-Hacked-A-Website-To-Get-Unlimited-Credits.html</loc>
-    <lastmod>2026-08-09</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://raqinalasraar.com/writeups/How-I-Hacked-A-Website-To-Get-Unlimited-Credits.md</loc>
-    <lastmod>2026-08-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -55,14 +55,14 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://raqinalasraar.com/posts/Account-Creation-Email-Verification-Bypass-via-Supabase-mailer_autoconfirm.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://raqinalasraar.com/posts/How-I-Hacked-A-Website-To-Get-Unlimited-Credits.html</loc>
+    <lastmod>2026-08-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://raqinalasraar.com/writeups/Account-Creation-Email-Verification-Bypass-via-Supabase-mailer_autoconfirm.md</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://raqinalasraar.com/writeups/How-I-Hacked-A-Website-To-Get-Unlimited-Credits.md</loc>
+    <lastmod>2026-08-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

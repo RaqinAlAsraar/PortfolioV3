@@ -6,8 +6,11 @@ export function parseCommentConfig(raw = '') {
   return JSON.parse(clean);
 }
 
+const ROOT_PREFIX = location.pathname.includes('/posts/') ? '../' : '';
+
 export async function fetchCommentConfig(path) {
-  const res = await fetch(path, { cache: 'no-store' });
+  const url = /^(https?:|\/|\.\.\/)/i.test(path) ? path : `${ROOT_PREFIX}${path}`;
+  const res = await fetch(url, { cache: 'no-store' });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return parseCommentConfig(await res.text());
 }
@@ -41,7 +44,7 @@ export function sanitizeHtml(html) {
         el.addEventListener('error', function () {
           if (!this.dataset.fb) {
             this.dataset.fb = '1';
-            this.src = 'images/' + m[1];
+            this.src = `${ROOT_PREFIX}images/${m[1]}`;
           }
         });
       }

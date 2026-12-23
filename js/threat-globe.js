@@ -397,15 +397,15 @@ export function initThreatGlobe() {
   resize();
   window.addEventListener('resize', resize);
 
-  // Lighting
-  scene.add(new THREE.AmbientLight(0x3a060d, 1.3));
-  const sunLight = new THREE.DirectionalLight(0xff5252, 3.0);
+  // Lighting (balanced so continents, city lights, and red rim stay crisp without a blinding specular blob)
+  scene.add(new THREE.AmbientLight(0xffd6d6, 0.65));
+  const sunLight = new THREE.DirectionalLight(0xff8a8a, 2.0);
   sunLight.position.set(5, 3, 4);
   scene.add(sunLight);
-  const rimLight = new THREE.PointLight(0xd9264e, 2.4, 22);
+  const rimLight = new THREE.PointLight(0xd9264e, 1.8, 22);
   rimLight.position.set(-4.5, -2.5, -3.5);
   scene.add(rimLight);
-  const fillLight = new THREE.PointLight(0x7d39eb, 0.9, 18);
+  const fillLight = new THREE.PointLight(0x7d39eb, 0.85, 18);
   fillLight.position.set(0, -4, 3);
   scene.add(fillLight);
 
@@ -413,33 +413,36 @@ export function initThreatGlobe() {
   scene.add(earthGroup);
 
   const R = 1.44;
-  const TEX_BASE = 'https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/';
+  const TEX_BASE = 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/textures/planets/';
   const loader = new THREE.TextureLoader();
   loader.setCrossOrigin('anonymous');
 
   const earthMat = new THREE.MeshPhongMaterial({
-    color: 0xc81e1e,
-    emissive: 0x5c0b16,
-    emissiveIntensity: 0.9,
-    specular: 0xff7575,
-    shininess: 32,
+    color: 0xe11d48,
+    emissive: 0x3f0a14,
+    emissiveIntensity: 0.75,
+    specular: 0x5c1118,
+    shininess: 10,
   });
+
+  // Subtle tactical wireframe grid around sphere so globe always shows crisp geometry
+  const wireGrid = new THREE.Mesh(
+    new THREE.SphereGeometry(R * 1.003, 24, 18),
+    new THREE.MeshBasicMaterial({ color: 0xef4444, wireframe: true, transparent: true, opacity: 0.08 })
+  );
+  earthGroup.add(wireGrid);
 
   loader.load(
     TEX_BASE + 'earth_atmos_2048.jpg',
     (tex) => {
       tex.colorSpace = THREE.SRGBColorSpace;
       earthMat.map = tex;
+      wireGrid.material.opacity = 0.04;
       earthMat.needsUpdate = true;
     },
     undefined,
     () => {
-      earthGroup.add(
-        new THREE.Mesh(
-          new THREE.IcosahedronGeometry(R * 1.005, 4),
-          new THREE.MeshBasicMaterial({ color: 0xef4444, wireframe: true, transparent: true, opacity: 0.2 })
-        )
-      );
+      wireGrid.material.opacity = 0.22;
     }
   );
   loader.load(TEX_BASE + 'earth_lights_2048.png', (t) => { t.colorSpace = THREE.SRGBColorSpace; earthMat.emissiveMap = t; earthMat.needsUpdate = true; });

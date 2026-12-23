@@ -13,8 +13,20 @@
     },
     "postsPerPage": 6,
     "showThumbnails": true, // Set false to hide all blog card thumbnails globally
+    // Add new posts at the TOP (sorted newest-first by date)
     "posts": [
-          {
+        {
+            "title": "Account Creation Email Verification Bypass via Supabase mailer_autoconfirm",
+            "date": "2026-12-23",
+            "category": "Bug Bounty",
+            "platform": "My Blog",
+            "featured": false,
+            "thumbnail": "https://i.pinimg.com/originals/f5/8f/e8/f58fe8e19a7e25ddf0c459a3599261d6.gif",
+            "tags": ["authentication-bypass", "business-logic", "security-misconfiguration"],
+            "summary": "During testing a B2B website, I found a configuration that wasn’t supposed to be true. One small oversight led to an authentication bypass.",
+            "markdownFile": "writeups/Account-Creation-Email-Verification-Bypass-via-Supabase-mailer_autoconfirm.md"
+        },
+        {
             "title": "Stored XSS via Profile Avatar Fallback Leading to Account Takeover",
             "date": "2026-12-23",
             "category": "Bug Bounty",
@@ -26,37 +38,26 @@
             "markdownFile": "writeups/Stored-XSS-via-Profile-Avatar-Fallback-Leading-to-Account-Takeover.md"
         },
         {
-            "title": "How I Hacked a Website to Get Unlimited Credits",
-            "date": "2026-08-09",
-            "category": "Bug Bounty",
-            "platform": "My Blog",
-            "featured": true,
-            "thumbnail": "https://i.pinimg.com/736x/cc/45/1d/cc451df4f04ae2c39684deca360120e9.jpg", // Pinterest thumbnail
-            "tags": ["race-condition", "business-logic", "vdp"],
-            "summary": "A walkthrough of how I discovered a race condition in a referral system that allowed manipulating credit balances — my first writeup.",
-            "markdownFile": "writeups/How-I-Hacked-A-Website-To-Get-Unlimited-Credits.md"
-        },
-        {
             "title": "How I Dicovered My First (and Easiest) XSS",
             "date": "2026-12-21",
             "category": "Bug Bounty",
             "platform": "My Blog",
             "featured": false,
-            "thumbnail": "https://i.pinimg.com/736x/94/c8/86/94c8867da0bf736bdbdc0fcf1a6d4ec0.jpg",
+            "thumbnail": "https://i.pinimg.com/originals/49/29/57/4929571ca9465e280f1fa7e9bd7772aa.gif",
             "tags": ["xss", "vdp"],
             "summary": "A walkthrough of discovering my first XSS and understanding website behaviour to build a working payload.",
             "markdownFile": "writeups/How-I-Discovered-My-First-and-Easiest-XSS.md"
         },
         {
-            "title": "Account Creation Email Verification Bypass via Supabase mailer_autoconfirm",
-            "date": "2026-12-23",
+            "title": "How I Hacked a Website to Get Unlimited Credits",
+            "date": "2026-08-09",
             "category": "Bug Bounty",
             "platform": "My Blog",
-            "featured": false,
-            "thumbnail": "https://i.pinimg.com/736x/b6/0b/8f/b60b8f976c62206727c0e822fe09598d.jpg",
-            "tags": ["authentication-bypass", "business-logic", "security-misconfiguration"],
-            "summary": "During testing a B2B website, I found a configuration that wasn’t supposed to be true. One small oversight led to an authentication bypass.",
-            "markdownFile": "writeups/Account-Creation-Email-Verification-Bypass-via-Supabase-mailer_autoconfirm.md"
+            "featured": true,
+            "thumbnail": "https://i.pinimg.com/originals/db/ab/2f/dbab2f3be06e768e77a85f175e577955.gif", // Pinterest thumbnail
+            "tags": ["race-condition", "business-logic", "vdp"],
+            "summary": "A walkthrough of how I discovered a race condition in a referral system that allowed manipulating credit balances — my first writeup.",
+            "markdownFile": "writeups/How-I-Hacked-A-Website-To-Get-Unlimited-Credits.md"
         }
     ]
 }
