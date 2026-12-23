@@ -55,6 +55,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://raqinalasraar.com/posts/Stored-XSS-via-Profile-Avatar-Fallback-Leading-to-Account-Takeover.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://raqinalasraar.com/writeups/Stored-XSS-via-Profile-Avatar-Fallback-Leading-to-Account-Takeover.md</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://raqinalasraar.com/post.html?file=projects%2Ftest.md&amp;type=project</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
