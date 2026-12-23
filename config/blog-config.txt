@@ -14,6 +14,17 @@
     "postsPerPage": 6,
     "showThumbnails": true, // Set false to hide all blog card thumbnails globally
     "posts": [
+          {
+            "title": "Stored XSS via Profile Avatar Fallback Leading to Account Takeover",
+            "date": "2026-12-23",
+            "category": "Bug Bounty",
+            "platform": "My Blog",
+            "featured": false,
+            "thumbnail": "https://i.pinimg.com/originals/f4/1d/40/f41d40bb98ab1a83919692088c952dbe.gif",
+            "tags": ["xss", "account-takeover"],
+            "summary": "Even on a mature, well secured forum, one overlooked fallback inside an avatar script turned a simple first name field into a full account takeover.",
+            "markdownFile": "writeups/Stored-XSS-via-Profile-Avatar-Fallback-Leading-to-Account-Takeover.md"
+        },
         {
             "title": "How I Hacked a Website to Get Unlimited Credits",
             "date": "2026-08-09",
@@ -46,17 +57,6 @@
             "tags": ["authentication-bypass", "business-logic", "security-misconfiguration"],
             "summary": "During testing a B2B website, I found a configuration that wasn’t supposed to be true. One small oversight led to an authentication bypass.",
             "markdownFile": "writeups/Account-Creation-Email-Verification-Bypass-via-Supabase-mailer_autoconfirm.md"
-        },
-        {
-            "title": "Stored XSS via Profile Avatar Fallback Leading to Account Takeover",
-            "date": "2026-12-23",
-            "category": "Bug Bounty",
-            "platform": "My Blog",
-            "featured": false,
-            "thumbnail": "https://i.pinimg.com/originals/f4/1d/40/f41d40bb98ab1a83919692088c952dbe.gif",
-            "tags": ["xss", "account-takeover"],
-            "summary": "Even on a mature, well secured forum, one overlooked fallback inside an avatar script turned a simple first name field into a full account takeover.",
-            "markdownFile": "writeups/Stored-XSS-via-Profile-Avatar-Fallback-Leading-to-Account-Takeover.md"
         }
     ]
 }
