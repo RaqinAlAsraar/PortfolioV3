@@ -52,6 +52,7 @@ I reported the vulnerability with all the necessary evidence, and it was later c
 
 Even when a target feels hardened and standard inputs seem properly filtered, **always inspect where your input gets reused across the DOM and JavaScript**. A single unescaped reflection inside an error or fallback handler can still open the door to Stored XSS. Getting a duplicate on a mature program is frustrating, but it also proves your methodology is sharp enough to find real, high impact bugs.
 
+***
 
 *By Rαqιη Αλ Αѕʀααʀ*
 
