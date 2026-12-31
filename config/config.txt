@@ -99,8 +99,8 @@
             "date": "2026",
             "status": "Certified",
             "statusColor": "lime",
-            "icon": "files/ACPExam20261231-20-dyhuw1.pdf",
-            "documentLink": "#certifications"
+            "icon": "https://images.credly.com/images/3457dada-1fd4-4c7a-a73b-da1a85832c76/blob",
+            "documentLink": "files/ACPExam20261231-20-dyhuw1.pdf"
         },
         {
             "name": "BSCP",
