@@ -94,21 +94,21 @@
     ],
     "certifications": [
         {
+            "name": "APIsec Certified Practitioner",
+            "issuer": "APIsec",
+            "date": "2026",
+            "status": "Certified",
+            "statusColor": "lime",
+            "icon": "files/ACPExam20261231-20-dyhuw1.pdf",
+            "documentLink": "#certifications"
+        },
+        {
             "name": "BSCP",
             "issuer": "PortSwigger",
             "date": "2026",
             "status": "Soon",
             "statusColor": "outerspace",
             "icon": "https://www.kali.org/tools/burpsuite/images/burpsuite-logo.svg",
-            "documentLink": "#certifications"
-        },
-        {
-            "name": "APIsec Certified Practitioner",
-            "issuer": "APIsec",
-            "date": "2026",
-            "status": "Going On",
-            "statusColor": "violet",
-            "icon": "https://images.credly.com/size/200x200/images/722366ec-1535-4d51-ac31-f5294833e3d4/blob.png",
             "documentLink": "#certifications"
         },
         {
