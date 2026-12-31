@@ -5,6 +5,13 @@
     <link>https://raqinalasraar.com/blog.html</link>
     <description>Research notes, technical writeups, and practical security engineering.</description>
     <item>
+      <title>Unlocking Paid SaaS Addons Without Paying via Client Writable Firestore Entitlements</title>
+      <link>https://raqinalasraar.com/posts/Unlocking-Paid-SaaS-Addons-Without-Paying-via-Client-Writable-Firestore-Entitlements.html</link>
+      <guid>https://raqinalasraar.com/posts/Unlocking-Paid-SaaS-Addons-Without-Paying-via-Client-Writable-Firestore-Entitlements.html</guid>
+      <pubDate>2026-12-31</pubDate>
+      <description>A single comment in the frontend claimed only the server could touch paid addon entitlements. Reading the setup JavaScript proved otherwise.</description>
+    </item>
+    <item>
       <title>Account Creation Email Verification Bypass via Supabase mailer_autoconfirm</title>
       <link>https://raqinalasraar.com/posts/Account-Creation-Email-Verification-Bypass-via-Supabase-mailer_autoconfirm.html</link>
       <guid>https://raqinalasraar.com/posts/Account-Creation-Email-Verification-Bypass-via-Supabase-mailer_autoconfirm.html</guid>

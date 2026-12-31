@@ -19,6 +19,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://raqinalasraar.com/posts/Unlocking-Paid-SaaS-Addons-Without-Paying-via-Client-Writable-Firestore-Entitlements.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://raqinalasraar.com/writeups/Unlocking-Paid-SaaS-Addons-Without-Paying-via-Client-Writable-Firestore-Entitlements.md</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://raqinalasraar.com/posts/Account-Creation-Email-Verification-Bypass-via-Supabase-mailer_autoconfirm.html</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
