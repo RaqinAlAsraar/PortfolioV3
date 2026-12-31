@@ -16,6 +16,17 @@
     // Add new posts at the TOP (sorted newest-first by date)
     "posts": [
         {
+            "title": "Unlocking Paid SaaS Addons Without Paying via Client Writable Firestore Entitlements",
+            "date": "2026-12-31",
+            "category": "Bug Bounty",
+            "platform": "My Blog",
+            "featured": false,
+            "thumbnail": "https://i.pinimg.com/originals/3f/87/fb/3f87fbdd44be02953a4fda9ec5c13db1.gif",
+            "tags": ["broken-access-control", "business-logic", "payment-bypass"],
+            "summary": "A single comment in the frontend claimed only the server could touch paid addon entitlements. Reading the setup JavaScript proved otherwise.",
+            "markdownFile": "writeups/Unlocking-Paid-SaaS-Addons-Without-Paying-via-Client-Writable-Firestore-Entitlements.md"
+        },
+        {
             "title": "Account Creation Email Verification Bypass via Supabase mailer_autoconfirm",
             "date": "2026-12-23",
             "category": "Bug Bounty",
