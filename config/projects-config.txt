@@ -7,22 +7,23 @@
     "pageSubtitle": "Custom offensive utilities, recon automation, and defensive engineering builds.",
     "projects": [
         {
-            "title": "Coming Soon — Security Automation Suite",
-            "type": "Security Tooling",
-            "status": "In Development",
-            "featured": true,
-            "year": "2026",
-            "thumbnail": "", // Add project screenshot or demo .gif path here
-            "description": "Modular Python & Bash tooling for automated attack-surface mapping, concurrency race testing, and clean PoC reporting.",
+            "title": "ThreadBook",
+            "type": "Desktop Web App / PKM",
+            "status": "Completed",
+            "featured": false,
+            "year": "2026-2027",
+            "thumbnail": "https://raw.githubusercontent.com/RaqinAlAsraar/ThreadBook/main/static/demo/workspace_home.png",
+            "description": "An offline-first digital notebook and personal workspace built with Flask, SQLite, and React, packaged with 1-click desktop launchers for Linux and Windows.",
             "highlights": [
-                "Concurrent request runner for race-condition verification",
-                "JS bundle endpoint & sink extractor",
-                "Structured Markdown PoC report generator"
+                "Structured local SQLite workspace (Notebooks → Sections → Threads → Blocks) with bundled offline fonts and CSS",
+                "Fullscreen & docked Markdown Writer Pad with Split Live Preview, [[Wiki-Link]] autocomplete, and custom Block Templates",
+                "Interactive dynamic thread elements: Monthly Activity Heatmaps, Live Metric Charts, Milestone Bars, and Mind-Map / Tree Charts",
+                "Cross-platform desktop launchers (ThreadBook.sh / ThreadBook.bat) with automatic .venv setup, .md/.html/.docx export, and .zip workspace backups"
             ],
-            "tech": ["Python", "Bash", "API Integration"],
-            "github": "",
+            "tech": ["Python", "Flask", "SQLite", "React", "Markdown"],
+            "github": "https://github.com/RaqinAlAsraar/ThreadBook",
             "demo": "",
-            "markdownFile": "projects/test.md"
+            "markdownFile": "https://raw.githubusercontent.com/RaqinAlAsraar/ThreadBook/refs/heads/main/README.md"
         }
     ]
 }
